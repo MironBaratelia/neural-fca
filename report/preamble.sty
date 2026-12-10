@@ -1,0 +1,14 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preamble}[2026/12/10 English project report]
+\RequirePackage{iftex}
+\ifPDFTeX
+    \RequirePackage[T1]{fontenc}
+\fi
+\RequirePackage[english]{babel}
+\RequirePackage[margin=1in]{geometry}
+\RequirePackage{enumitem,graphicx,mathtools,amssymb}
+\RequirePackage[unicode,colorlinks,urlcolor=blue,linkcolor=black]{hyperref}
+\AtBeginDocument{\hypersetup{
+    pdftitle={Neural FCA with Concept Gates},
+    pdfauthor={Miron Baratelia, Kirill Lavrinenko}
+}}

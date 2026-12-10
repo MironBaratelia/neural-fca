@@ -1,0 +1,760 @@
+{
+  "heart": {
+    "concepts": [
+      {
+        "id": 1,
+        "intent": [
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent_size": 102,
+        "gate": 0.9520032793335064,
+        "purity": 0.20588235294117646,
+        "output_weight": -0.812339099484435,
+        "parents": [],
+        "parent_weights": {},
+        "input_weights": {
+          "resting_ecg=rare levels": 3.018843324822366,
+          "thal=normal": 1.8770248287044662
+        },
+        "bias": -1.254661485795093
+      },
+      {
+        "id": 2,
+        "intent": [
+          "0 < vessels",
+          "thal=reversible defect"
+        ],
+        "extent_size": 102,
+        "gate": 0.9714780364473774,
+        "purity": 0.696078431372549,
+        "output_weight": 1.6175728813267445,
+        "parents": [],
+        "parent_weights": {},
+        "input_weights": {
+          "0 < vessels": 2.9858288672995092,
+          "thal=reversible defect": 0.9097637237178
+        },
+        "bias": -1.2827924454556063
+      },
+      {
+        "id": 3,
+        "intent": [
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent_size": 79,
+        "gate": 0.9006946174190512,
+        "purity": 0.7848101265822784,
+        "output_weight": 1.0453488322892568,
+        "parents": [],
+        "parent_weights": {},
+        "input_weights": {
+          "thal=fixed defect": -0.35574910165855317,
+          "thal=reversible defect": 1.5399802406090326
+        },
+        "bias": -2.126425094597639
+      },
+      {
+        "id": 4,
+        "intent": [
+          "chest_pain=atypical angina",
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent_size": 107,
+        "gate": 0.5288985245546749,
+        "purity": 0.22429906542056074,
+        "output_weight": -1.0014753111335974,
+        "parents": [
+          1
+        ],
+        "parent_weights": {
+          "1": 1.48284313804454
+        },
+        "input_weights": {
+          "chest_pain=atypical angina": 1.0893790785567836
+        },
+        "bias": -2.9871070284136167
+      },
+      {
+        "id": 5,
+        "intent": [
+          "chest_pain=typical angina",
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent_size": 106,
+        "gate": 0.9592935109362409,
+        "purity": 0.20754716981132076,
+        "output_weight": -2.248685868834359,
+        "parents": [
+          1
+        ],
+        "parent_weights": {
+          "1": 3.267433833477743
+        },
+        "input_weights": {
+          "chest_pain=typical angina": 3.928010795234528
+        },
+        "bias": -0.8948786026337302
+      },
+      {
+        "id": 6,
+        "intent": [
+          "chest_pain=typical angina",
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent_size": 87,
+        "gate": 0.11999725085767701,
+        "purity": 0.7471264367816092,
+        "output_weight": 1.2308597688417882,
+        "parents": [
+          3
+        ],
+        "parent_weights": {
+          "3": 1.6925266158634498
+        },
+        "input_weights": {
+          "chest_pain=typical angina": -1.2989109678025823
+        },
+        "bias": -1.401879670526463
+      },
+      {
+        "id": 7,
+        "intent": [
+          "resting_ecg=rare levels",
+          "st_depression <= 0.8",
+          "thal=normal"
+        ],
+        "extent_size": 130,
+        "gate": 0.9673520870997822,
+        "purity": 0.2923076923076923,
+        "output_weight": -1.8106431433444332,
+        "parents": [
+          1
+        ],
+        "parent_weights": {
+          "1": 3.532855951014355
+        },
+        "input_weights": {
+          "st_depression <= 0.8": 2.989616572713276
+        },
+        "bias": -1.0740778219555562
+      },
+      {
+        "id": 8,
+        "intent": [
+          "resting_ecg=rare levels",
+          "st_slope=upsloping",
+          "thal=normal"
+        ],
+        "extent_size": 125,
+        "gate": 0.9640537903779093,
+        "purity": 0.28,
+        "output_weight": -1.7407952899865926,
+        "parents": [
+          1
+        ],
+        "parent_weights": {
+          "1": 1.4348871582216305
+        },
+        "input_weights": {
+          "st_slope=upsloping": 2.892793244654644
+        },
+        "bias": -1.1875009035053417
+      },
+      {
+        "id": 9,
+        "intent": [
+          "resting_ecg=rare levels",
+          "0 < vessels",
+          "thal=reversible defect"
+        ],
+        "extent_size": 103,
+        "gate": 0.9761530585852672,
+        "purity": 0.6893203883495146,
+        "output_weight": 2.179540174206554,
+        "parents": [
+          2
+        ],
+        "parent_weights": {
+          "2": 2.8225509283991586
+        },
+        "input_weights": {
+          "resting_ecg=rare levels": -2.2751817018817757
+        },
+        "bias": -0.4259780357645872
+      },
+      {
+        "id": 10,
+        "intent": [
+          "exercise_angina=1",
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent_size": 96,
+        "gate": 0.9620786118545237,
+        "purity": 0.71875,
+        "output_weight": 1.6945263405966657,
+        "parents": [
+          3
+        ],
+        "parent_weights": {
+          "3": 1.0312439921664904
+        },
+        "input_weights": {
+          "exercise_angina=1": 2.515592853467985
+        },
+        "bias": -2.011124088332798
+      }
+    ],
+    "objects": [
+      {
+        "row": 3,
+        "truth": 0,
+        "pred": 0,
+        "probability": 0.2029529718832913,
+        "logit": -1.3679393968657483,
+        "bias": 1.0205270055089988,
+        "active": [
+          "age <= 56",
+          "sex=1",
+          "chest_pain=non-anginal pain",
+          "resting_bp <= 130",
+          "243 < cholesterol",
+          "resting_ecg=normal",
+          "152 < max_hr",
+          "0.8 < st_depression",
+          "st_slope=downsloping",
+          "vessels <= 0",
+          "thal=normal"
+        ],
+        "contributions": [
+          -0.5032617125905507,
+          0.34111999651089325,
+          0.10032565825604041,
+          -0.059430490379308344,
+          -1.630205910400688,
+          0.03316349111482775,
+          -1.3188776356140581,
+          -0.7147712060472751,
+          1.1535919594681396,
+          0.2098794473072323
+        ],
+        "activations": [
+          0.6195217156356926,
+          0.21088384977813443,
+          0.09597337764881098,
+          0.05934294107763609,
+          0.7249593787173707,
+          0.026943354518796123,
+          0.7284028553400994,
+          0.41060037912486547,
+          0.529282264727282,
+          0.1238572940880523
+        ],
+        "raw_activations": [
+          0.6507558630149018,
+          0.21707526250343334,
+          0.10655484755068659,
+          0.11220099569686266,
+          0.7557221751764303,
+          0.22453309826866238,
+          0.7529862860211773,
+          0.4259102378135042,
+          0.5422123713819712,
+          0.12873926575428413
+        ],
+        "ablation": [
+          -2.7371186385729454,
+          0.6541384454797361,
+          0.12175860617446066,
+          -0.05943049037930859,
+          -1.6302059104006883,
+          0.033163491114827526,
+          -1.3188776356140584,
+          -0.7147712060472753,
+          1.1535919594681399,
+          0.20987944730723207
+        ],
+        "tree_path": [
+          [
+            "thal=normal",
+            1
+          ],
+          [
+            "56 < age",
+            0
+          ],
+          [
+            "max_hr <= 152",
+            0
+          ],
+          [
+            "chest_pain=asymptomatic",
+            0
+          ]
+        ],
+        "tree_pred": 0,
+        "lr_pred": 0,
+        "lr_bias": -1.191415277356727,
+        "lr_logit": -2.206867631130118,
+        "lr_contributions": {
+          "age <= 56": -0.34074693722207106,
+          "sex=1": 1.2247369373899482,
+          "chest_pain=non-anginal pain": -0.52644034476282,
+          "resting_bp <= 130": -0.32597323178979487,
+          "243 < cholesterol": 0.2705768412107666,
+          "resting_ecg=normal": -0.07572502660032639,
+          "152 < max_hr": -0.07136355840954056,
+          "0.8 < st_depression": 0.20096245322424816,
+          "st_slope=downsloping": -0.07608585180268096,
+          "vessels <= 0": -0.7064082772942242,
+          "thal=normal": -0.588985357716896
+        }
+      },
+      {
+        "row": 33,
+        "truth": 0,
+        "pred": 1,
+        "probability": 0.6020721520200716,
+        "logit": 0.41410658961339586,
+        "bias": 1.0205270055089988,
+        "active": [
+          "56 < age",
+          "sex=1",
+          "chest_pain=asymptomatic",
+          "130 < resting_bp",
+          "cholesterol <= 243",
+          "resting_ecg=normal",
+          "152 < max_hr",
+          "st_depression <= 0.8",
+          "st_slope=flat",
+          "vessels <= 0",
+          "thal=reversible defect"
+        ],
+        "contributions": [
+          -0.17160180934192087,
+          0.6408465537900832,
+          0.33655442420518433,
+          -0.03418188844214796,
+          -0.9685918940558281,
+          0.04401071379212601,
+          -1.6372186791959082,
+          -0.49049175153824015,
+          1.417954250723346,
+          0.2562996641677029
+        ],
+        "activations": [
+          0.21124405984007286,
+          0.3961778546042738,
+          0.3219541781743311,
+          0.03413153381031085,
+          0.43073686168442576,
+          0.03575607466116073,
+          0.9042194124303294,
+          0.2817630277147739,
+          0.6505749549854213,
+          0.15125150788594782
+        ],
+        "raw_activations": [
+          0.22189425648613728,
+          0.40780937884408236,
+          0.3574509849929977,
+          0.06453323695514016,
+          0.44901467254171235,
+          0.2979741152867685,
+          0.93473661192097,
+          0.29226899009890595,
+          0.6664681826928819,
+          0.15721325266174677
+        ],
+        "ablation": [
+          -0.7319434694736869,
+          1.2182272940141323,
+          0.41525481166137335,
+          -0.03418188844214798,
+          -0.9685918940558284,
+          0.044010713792126066,
+          -1.6372186791959082,
+          -0.4904917515382402,
+          1.417954250723346,
+          0.2562996641677029
+        ],
+        "tree_path": [
+          [
+            "thal=normal",
+            0
+          ],
+          [
+            "0 < vessels",
+            0
+          ],
+          [
+            "exercise_angina=1",
+            0
+          ],
+          [
+            "fasting_sugar=1",
+            0
+          ],
+          [
+            "max_hr <= 152",
+            0
+          ]
+        ],
+        "tree_pred": 0,
+        "lr_pred": 1,
+        "lr_bias": -1.191415277356727,
+        "lr_logit": 1.7378828972035985,
+        "lr_contributions": {
+          "56 < age": 0.34233586575703645,
+          "sex=1": 1.2247369373899482,
+          "chest_pain=asymptomatic": 0.9077103436632483,
+          "130 < resting_bp": 0.3275621603247608,
+          "cholesterol <= 243": -0.26898791267580113,
+          "resting_ecg=normal": -0.07572502660032639,
+          "152 < max_hr": -0.07136355840954056,
+          "st_depression <= 0.8": -0.19937352468928302,
+          "st_slope=flat": 0.5964917529613061,
+          "vessels <= 0": -0.7064082772942242,
+          "thal=reversible defect": 0.8523194141332008
+        }
+      }
+    ]
+  },
+  "credit": {
+    "concepts": [
+      {
+        "id": 1,
+        "intent": [
+          "checking=negative balance",
+          "history=bank credits repaid",
+          "other_installment=bank"
+        ],
+        "extent_size": 227,
+        "gate": 0.926273114946927,
+        "purity": 0.4889867841409692,
+        "output_weight": 0.37684003024833557,
+        "parents": [],
+        "parent_weights": {},
+        "input_weights": {
+          "checking=negative balance": 1.6299553952598562,
+          "history=bank credits repaid": 1.6318197216793595,
+          "other_installment=bank": 1.6382585907463216
+        },
+        "bias": -0.8668409743165731
+      },
+      {
+        "id": 2,
+        "intent": [
+          "checking=negative balance",
+          "history=no prior credit or all repaid",
+          "other_installment=bank"
+        ],
+        "extent_size": 229,
+        "gate": 0.9407582720264632,
+        "purity": 0.5021834061135371,
+        "output_weight": 0.4219626866598333,
+        "parents": [],
+        "parent_weights": {},
+        "input_weights": {
+          "checking=negative balance": 1.7160780050880078,
+          "history=no prior credit or all repaid": 1.782343223454634,
+          "other_installment=bank": 1.7428119273267013
+        },
+        "bias": -0.7695377464867048
+      },
+      {
+        "id": 3,
+        "intent": [
+          "checking=negative balance",
+          "purpose=business",
+          "other_installment=bank"
+        ],
+        "extent_size": 262,
+        "gate": 0.8974134459332042,
+        "purity": 0.4580152671755725,
+        "output_weight": 0.2770275488229976,
+        "parents": [],
+        "parent_weights": {},
+        "input_weights": {
+          "checking=negative balance": 1.3418695991297631,
+          "purpose=business": 1.3290894590403963,
+          "other_installment=bank": 1.37536452324632
+        },
+        "bias": -0.7445964467149903
+      },
+      {
+        "id": 4,
+        "intent": [
+          "checking=negative balance",
+          "purpose=repairs",
+          "other_installment=bank"
+        ],
+        "extent_size": 229,
+        "gate": 0.9192363583946345,
+        "purity": 0.4847161572052402,
+        "output_weight": 0.35496250532287094,
+        "parents": [],
+        "parent_weights": {},
+        "input_weights": {
+          "checking=negative balance": 1.596725713846363,
+          "purpose=repairs": 1.659938955568229,
+          "other_installment=bank": 1.6102280637232105
+        },
+        "bias": -0.8016804915155209
+      },
+      {
+        "id": 5,
+        "intent": [
+          "checking=negative balance",
+          "employment=under 1 year",
+          "other_installment=bank"
+        ],
+        "extent_size": 282,
+        "gate": 0.9058969929498336,
+        "purity": 0.46099290780141844,
+        "output_weight": 0.30722018898796133,
+        "parents": [],
+        "parent_weights": {},
+        "input_weights": {
+          "checking=negative balance": 1.3813194156900213,
+          "employment=under 1 year": 1.414463986122341,
+          "other_installment=bank": 1.4111768460727134
+        },
+        "bias": -0.7874116627576955
+      },
+      {
+        "id": 6,
+        "intent": [
+          "checking=no checking account",
+          "history=current credits paid on time",
+          "status=single man"
+        ],
+        "extent_size": 549,
+        "gate": 0.9059727279980705,
+        "purity": 0.28233151183970856,
+        "output_weight": -0.5461132381718917,
+        "parents": [],
+        "parent_weights": {},
+        "input_weights": {
+          "checking=no checking account": 1.6438140777430956,
+          "history=current credits paid on time": 0.48518166002581253,
+          "status=single man": 0.9120337867686621
+        },
+        "bias": -0.7947794773105706
+      },
+      {
+        "id": 7,
+        "intent": [
+          "checking=no checking account",
+          "purpose=repairs",
+          "other_installment=none"
+        ],
+        "extent_size": 527,
+        "gate": 0.9172932471567435,
+        "purity": 0.2637571157495256,
+        "output_weight": -0.6946693921951,
+        "parents": [],
+        "parent_weights": {},
+        "input_weights": {
+          "checking=no checking account": 1.6428523234798151,
+          "purpose=repairs": 0.3731088411166461,
+          "other_installment=none": 0.9349595322936569
+        },
+        "bias": -0.8356019785109747
+      },
+      {
+        "id": 8,
+        "intent": [
+          "checking=no checking account",
+          "status=single man",
+          "property=real estate"
+        ],
+        "extent_size": 487,
+        "gate": 0.920759194134019,
+        "purity": 0.24229979466119098,
+        "output_weight": -0.7751265442326264,
+        "parents": [],
+        "parent_weights": {},
+        "input_weights": {
+          "checking=no checking account": 1.6521241313510564,
+          "status=single man": 0.7432993820816447,
+          "property=real estate": 1.442084626731959
+        },
+        "bias": -0.8288943014409308
+      },
+      {
+        "id": 9,
+        "intent": [
+          "checking=no checking account",
+          "status=single man",
+          "job=skilled employee"
+        ],
+        "extent_size": 542,
+        "gate": 0.9122481667672852,
+        "purity": 0.27121771217712176,
+        "output_weight": -0.6264934015465465,
+        "parents": [],
+        "parent_weights": {},
+        "input_weights": {
+          "checking=no checking account": 1.6551170286476868,
+          "status=single man": 0.7762501204136615,
+          "job=skilled employee": 0.70077381369048
+        },
+        "bias": -0.8433322529612057
+      },
+      {
+        "id": 10,
+        "intent": [
+          "history=critical account or external credits",
+          "history=current credits paid on time",
+          "history=past delays"
+        ],
+        "extent_size": 550,
+        "gate": 0.9029561649919895,
+        "purity": 0.2727272727272727,
+        "output_weight": -0.5405747856503272,
+        "parents": [],
+        "parent_weights": {},
+        "input_weights": {
+          "history=critical account or external credits": 1.6731441540494116,
+          "history=current credits paid on time": 0.6010594902318581,
+          "history=past delays": 0.5238797085596569
+        },
+        "bias": -0.646483318967993
+      }
+    ],
+    "objects": [
+      {
+        "row": 2,
+        "truth": 0,
+        "pred": 0,
+        "probability": 0.13156897469299664,
+        "logit": -1.8871569278589047,
+        "bias": 0.09427740119747668,
+        "active": [
+          "checking=no checking account",
+          "duration <= 18",
+          "history=critical account or external credits",
+          "purpose=education",
+          "amount <= 2281",
+          "savings=under 100 DM",
+          "employment=4-6 years",
+          "installment <= 3",
+          "status=single man",
+          "debtors=none",
+          "residence <= 3",
+          "property=real estate",
+          "33 < age",
+          "other_installment=none",
+          "housing=own",
+          "existing_credits <= 1",
+          "job=unskilled resident",
+          "1 < dependents",
+          "telephone=none",
+          "foreign_worker=yes"
+        ],
+        "contributions": [
+          0.10329011144060259,
+          0.1256707907190859,
+          0.08005181737385099,
+          0.10104234658170307,
+          0.08703436447031457,
+          -0.42220334684797284,
+          -0.5422497448328074,
+          -0.6801334686014617,
+          -0.4745534892770571,
+          -0.35938371008263936
+        ],
+        "activations": [
+          0.27409538039930353,
+          0.29782441597826836,
+          0.2889669916005315,
+          0.2846563934683631,
+          0.283296370453457,
+          0.7731058640169465,
+          0.7805867811727552,
+          0.8774483001027819,
+          0.7574756383795676,
+          0.6648177451530416
+        ],
+        "raw_activations": [
+          0.2959120544214527,
+          0.3165791094631913,
+          0.3219998462359118,
+          0.3096661602522886,
+          0.3127247056323381,
+          0.8533434176603526,
+          0.8509675434679957,
+          0.9529617577460399,
+          0.8303394470649562,
+          0.7362680171289815
+        ],
+        "ablation": [
+          0.1032901114406024,
+          0.12567079071908593,
+          0.08005181737385092,
+          0.10104234658170297,
+          0.08703436447031443,
+          -0.4222033468479729,
+          -0.5422497448328076,
+          -0.680133468601462,
+          -0.4745534892770573,
+          -0.3593837100826396
+        ],
+        "tree_path": [
+          [
+            "checking=no checking account",
+            1
+          ],
+          [
+            "other_installment=bank",
+            0
+          ],
+          [
+            "history=past delays",
+            0
+          ],
+          [
+            "debtors=none",
+            1
+          ],
+          [
+            "history=no prior credit or all repaid",
+            0
+          ]
+        ],
+        "tree_pred": 0,
+        "lr_pred": 0,
+        "lr_bias": -0.1754601791604975,
+        "lr_logit": -2.7971467192173627,
+        "lr_contributions": {
+          "checking=no checking account": -0.8988516514683648,
+          "duration <= 18": -0.5039182641059404,
+          "history=critical account or external credits": -1.0138820482178705,
+          "purpose=education": 1.0371916579381864,
+          "amount <= 2281": -0.004403599257853829,
+          "savings=under 100 DM": 0.6364393036731261,
+          "employment=4-6 years": -0.3508944798747897,
+          "installment <= 3": -0.33106570505543126,
+          "status=single man": -0.5699724007942849,
+          "debtors=none": -0.23699145843004096,
+          "residence <= 3": -0.06016957358446776,
+          "property=real estate": -0.4442582322257224,
+          "33 < age": -0.2145899192845416,
+          "other_installment=none": -0.39643049878533393,
+          "housing=own": -0.008439777010783698,
+          "existing_credits <= 1": -0.21929064722666464,
+          "job=unskilled resident": 0.13476081475296753,
+          "1 < dependents": 0.22129849893733403,
+          "telephone=none": 0.15035173412778355,
+          "foreign_worker=yes": 0.45142970583582803
+        }
+      }
+    ]
+  }
+}

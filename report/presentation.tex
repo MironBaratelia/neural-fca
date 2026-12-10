@@ -1,0 +1,452 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme[progressbar=frametitle,numbering=counter]{metropolis}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+
+\graphicspath{{../results/}}
+\definecolor{pos}{HTML}{C0504D}
+\definecolor{neg}{HTML}{4F81BD}
+\setbeamerfont{caption}{size=\scriptsize}
+
+% colour scheme: white background so the figures blend in; navy and teal match the figures
+\definecolor{navy}{HTML}{1B2A41}
+\definecolor{teal}{HTML}{007A6B}
+\definecolor{lightteal}{HTML}{DAEDE9}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=navy,bg=white}
+\setbeamercolor{alerted text}{fg=teal}
+\setbeamercolor{title separator}{fg=teal}
+\setbeamercolor{block title alerted}{bg=teal,fg=white}
+\setbeamercolor{block body alerted}{bg=teal!8}
+\setbeamercolor{itemize item}{fg=teal}
+\setbeamercolor{enumerate item}{fg=teal}
+\setbeamercolor{frametitle}{bg=navy,fg=white}
+\setbeamercolor{progress bar}{fg=teal,bg=teal!20}
+\setbeamercolor{block title}{bg=teal!15,fg=navy}
+\setbeamercolor{block body}{bg=teal!5}
+\setbeamercolor{palette primary}{bg=navy,fg=white}
+
+\title{Neural FCA with Concept Gates}
+\subtitle{Interpretable networks from disjunctive concepts}
+\author{Miron Baratelia, Kirill Lavrinenko}
+\institute{Ordered Sets for Data Analysis, HSE University}
+\date{December 2026}
+
+\makeatletter\let\tableinput\@@input\makeatother
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+\vfill
+{\small\textcolor{teal}{\textbf{ORDERED SETS FOR DATA ANALYSIS}}}\par
+\vspace{0.7em}
+\scalebox{1.4}{\Large\bfseries \inserttitle}\par
+\vspace{0.45em}
+{\large Which concept neurons can we remove?\par}
+\vspace{1em}
+{\color{teal}\rule{0.21\textwidth}{1.1pt}}\par
+\vspace{0.65em}
+\insertauthor\par
+{\small HSE University \quad December 2026}
+\vfill
+\end{frame}
+
+\begin{frame}{Can gates identify removable concepts?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.46\textwidth}
+\textcolor{teal}{\textbf{What the gate controls}}\par
+\medskip
+Each hidden neuron represents an OR-group of binary attributes. Its gate scales the signal sent to later neurons and to the classifier.
+\end{column}
+\begin{column}{0.47\textwidth}
+\textcolor{teal}{\textbf{How we test it}}\par
+\medskip
+Compare the original network, its pruned version, and a fresh network trained at the retained size.
+\end{column}
+\end{columns}
+\vspace{1em}
+
+{\small Based on Kuznetsov, Makhazhanov and Ushakov (2017).}
+\end{frame}
+
+\begin{frame}{Same splits and inputs for every main comparison}
+\centering
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+UCI dataset & Rows & Features & Positive & Target\\
+\midrule
+Cleveland Heart Disease & 303 & 13 & 46\% & disease\\
+German Credit & 1,000 & 20 & 30\% & bad credit risk\\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[navy] (0,0) rectangle (7.2,.65);
+\fill[teal] (7.2,0) rectangle (9.6,.65);
+\fill[lightteal] (9.6,0) rectangle (12,.65);
+\node[white] at (3.6,.325) {60\% Train};
+\node[white] at (8.4,.325) {20\% Validation};
+\node[navy] at (10.8,.325) {20\% Test};
+\end{tikzpicture}
+
+\vspace{0.5em}
+\raggedright
+\textbf{Three stratified splits.} Fit the shared median encoding on training rows. Select settings on validation.
+\par\medskip
+\textbf{Primary metric: positive-class F1.} On Credit, an all-negative classifier already reaches 70\% accuracy.
+\end{frame}
+
+\begin{frame}{An OR-group becomes a hidden neuron}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={align=center},
+    stage/.style={draw=navy!35, rounded corners=2pt, minimum width=3.25cm, minimum height=.88cm, fill=navy!4}]
+\node[font=\small\bfseries,text=teal] at (1.7,2.65) {Binary inputs};
+\node[font=\small\bfseries,text=teal] at (6.6,2.65) {Concept neurons};
+\node[font=\small\bfseries,text=teal] at (11.4,2.65) {Class score};
+\node[stage] (a) at (1.7,1.87) {Vessels $>0$};
+\node[stage] (b) at (1.7,.78) {Reversible defect};
+\node[stage,minimum width=4.5cm,fill=lightteal] (c) at (6.6,1.325)
+    {\textbf{C2}\\[-.15em]{\small Vessels $>0$ \textbf{OR} reversible defect}};
+\node[stage,minimum width=2.7cm] (d) at (11.4,1.325) {Disease logit};
+\draw[->,semithick,draw=teal] (a.east)--(c.west);
+\draw[->,semithick,draw=teal] (b.east)--(c.west);
+\draw[->,semithick,draw=teal] (c.east)--(d.west);
+\node[font=\scriptsize,text=navy!80] at (6.6,.32) {Cleveland gated model, 10 concepts, seed 42};
+\end{tikzpicture}
+\end{center}
+\textbf{Selection.} Rank extents by class F1 and keep up to 30. Each intent has at most three attributes in the main configuration.
+\par\medskip
+\textbf{Connections.} The cover relation links selected concepts. Every concept also contributes directly to the logit.
+\end{frame}
+
+\begin{frame}{After training, remove nodes below a gate threshold}
+\noindent{\large Neuron signal: \(h_j=\gamma_j a_j\), with \(0<\gamma_j<1\).}
+\par\smallskip
+\small The gate scales the activation \(a_j\). The loss penalises the mean gate. Validation selects the penalty.
+\normalsize
+\smallskip
+
+\begin{tabular}{@{}l p{0.68\textwidth}@{}}
+\toprule
+\textbf{Model} & \textbf{What we evaluate}\\
+\midrule
+Source & 30 concepts. Validation BCE selects learning rate and penalty.\\[.2em]
+Pruned & Delete nodes with \(\gamma_j<\tau\). Freeze the retained weights.\\[.2em]
+Size-matched & Train an ungated network at the retained size for that split.\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\small Same-source controls keep the same count, using random or validation-ablation ranking.}
+\end{frame}
+
+\begin{frame}{Neural FCA comes closer to the baselines on Cleveland}
+\centering
+\begin{tabular}{@{}lcc@{\hspace{1.8em}}cc@{}}
+\toprule
+& \multicolumn{2}{c}{Cleveland} & \multicolumn{2}{c}{German Credit}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & F1 & AUC & F1 & AUC\\
+\midrule
+\tableinput report_assets/generated/quality_slides.tex
+\bottomrule
+\end{tabular}
+\par\raggedright
+\smallskip
+
+\textbf{Cleveland.} Ungated FCA reaches F1 0.769. The highest baseline F1 is 0.785 (5-NN).
+\par\medskip
+\textbf{Credit.} Logistic regression leads in F1 (0.502 vs.\ 0.388 for ungated FCA).
+\end{frame}
+
+\begin{frame}{Moderate pruning held up on Cleveland}
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Dataset & Gate threshold & Kept & Source F1 & Pruned F1 & Matched F1\\
+\midrule
+\tableinput report_assets/generated/pruning_slides.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.8em}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.46\textwidth}
+{\Large\textcolor{teal}{\textbf{24 of 30 retained}}}\par
+\medskip
+On seed 43, gate and ablation F1 were both 0.836. Median random F1 was 0.684.
+\end{column}
+\begin{column}{0.47\textwidth}
+{\Large\textcolor{teal}{\textbf{1 of 3 splits pruned}}}\par
+\medskip
+On that split, both gate and ablation F1 fell to zero. Median random F1 was 0.465.
+\end{column}
+\end{columns}
+\vspace{0.65em}
+
+{\small Mean of three overlapping splits. The Cleveland gain came from seed 43. All thresholds and same-source controls are in the backup slides.}
+\end{frame}
+
+\begin{frame}{One neuron affects the score through two paths}
+\textbf{Cleveland row 33.} Gated model, $N=10$, seed 42. True label: negative. Predicted positive, with probability \textbf{0.602}.
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={align=center},
+    stage/.style={draw=navy!35, rounded corners=2pt, minimum height=.8cm, fill=navy!4}]
+\node[stage,text width=3cm] (x) at (1.7,1.22) {Reversible defect};
+\node[stage,text width=1.2cm,fill=lightteal] (c2) at (5.0,1.22) {\textbf{C2}};
+\node[stage,text width=1.2cm,fill=lightteal] (c9) at (8.2,1.22) {\textbf{C9}};
+\node[stage,text width=2.75cm] (logit) at (11.55,1.22) {Disease logit};
+\draw[->,semithick,draw=teal] (x.east)--node[above,font=\scriptsize] {$+0.910$} (c2.west);
+\draw[->,semithick,draw=teal] (c2.east)--node[above,font=\scriptsize] {$+1.118$} (c9.west);
+\draw[->,semithick,draw=teal] (c9.east)--node[above,font=\scriptsize] {$+1.418$} (logit.west);
+\draw[->,semithick,draw=teal] (c2.south) -- (5.0,.22) --node[below,font=\scriptsize] {C2 direct term \(+0.641\)} (11.55,.22) -- (logit.south);
+\end{tikzpicture}
+\par\raggedright
+\small Arrows into neurons show input terms. Arrows into the logit show output terms.
+\par\smallskip
+\textbf{If we mute C2:} the logit drops by \(1.218\). Its direct term accounts for \(0.641\) and its effect through C9 for \(0.577\).
+\par\smallskip
+For the same case, the tree is correct and logistic regression is wrong.
+\end{frame}
+
+\begin{frame}{Check whether a gate identifies a removable neuron}
+\begin{tabular}{@{}l p{0.72\textwidth}@{}}
+\toprule
+\textbf{Cleveland} & Moderate pruning removed six concepts on average. F1 held up on these splits.\\[.6em]
+\textbf{German Credit} & The threshold that removed nodes also lowered mean F1.\\[.6em]
+\textbf{Interpretation} & Trace the input, the concept and its direct score. Muting the concept shows its effect through later neurons too.\\
+\bottomrule
+\end{tabular}
+
+\vspace{1.1em}
+{\small\textbf{Scope.} Two datasets, three overlapping splits and no significance test.}
+\end{frame}
+
+\begin{frame}[standout]
+Questions?
+\end{frame}
+
+\appendix
+
+\begin{frame}{All four pruning thresholds}
+\centering
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Dataset & $\tau$ & Kept & Source F1 & Pruned F1 & Matched F1\\
+\midrule
+\tableinput report_assets/generated/pruning_report.tex
+\bottomrule
+\end{tabular}
+\par\medskip
+\raggedright
+Means across three overlapping splits. The source uses validation-selected settings.
+At Cleveland $\tau=0.75$, one split retained zero concepts and predicted every test row positive.
+\end{frame}
+
+\begin{frame}{Matched deletion from the frozen source}
+\centering
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Dataset & Seed & $\tau$ & Kept & Gate & Ablation & Random med. & Random P10--P90\\
+\midrule
+\tableinput report_assets/generated/same_source_table.tex
+\bottomrule
+\end{tabular}
+\par\medskip
+\raggedright
+Nontrivial masks only. Ablation ranks neurons by mean absolute validation-logit change when muted.
+Random percentiles use 300 masks per retained size and split.
+\end{frame}
+
+\begin{frame}{What if the threshold must be chosen before test?}
+\small
+\centering
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Dataset & Seed & Chosen $\tau$ & Kept & Source F1 & Selected F1\\
+\midrule
+\tableinput report_assets/generated/validation_policy_table.tex
+\bottomrule
+\end{tabular}
+\par\medskip
+\raggedright
+Choose the smallest network whose validation BCE is at most 0.01 above the source.
+A threshold of zero keeps all nodes. This follow-up policy chose no deletions on Credit.
+\end{frame}
+
+\begin{frame}{How concept descriptions change with budget}
+\small
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrlrrr@{}}
+\toprule
+Dataset & $N$ & Pool by level & Selected by level & Clauses & Purity & Jaccard\\
+\midrule
+\tableinput report_assets/generated/concept_profiles_table.tex
+\bottomrule
+\end{tabular}
+\par\medskip
+\raggedright
+Levels group concepts with one, two or three clauses. Jaccard measures pairwise overlap of training extents.
+On Cleveland, the five-concept model has shorter and purer descriptions. Credit shows a different pattern.
+\end{frame}
+
+
+\begin{frame}{Cleveland network: $N=10$, seed 42}
+\begin{columns}[c]
+\begin{column}{0.42\textwidth}
+\small
+\begin{itemize}
+\item neuron = concept; level = intent size
+\item edge $p\to j$ if $B_p\subset B_j$ (cover)
+\item every neuron feeds the output
+\end{itemize}
+\[
+h_j=\gamma_j\,\sigma\Bigl(\textstyle\sum_m w_{mj}x_m+\sum_p e_{pj}h_p+b_j\Bigr)
+\]
+\[
+\text{logit}=\textstyle\sum_j o_j h_j+c
+\]
+Start weights from probabilities:\\
+$o_j=P(y{=}1\mid A_j)-P(y{=}0\mid A_j)$
+\end{column}
+\begin{column}{0.58\textwidth}
+\includegraphics[width=\textwidth]{network_heart.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Full logit decomposition for row 33}
+Cleveland, row 33. Gated model, $N=10$, seed 42. Intercept $+1.021$ plus all concept terms gives logit $+0.414$ and probability $0.602$ (unrounded terms).
+\begin{center}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+& C1 & C2 & C3 & C4 & C5 & C6 & C7 & C8 & C9 & C10\\
+\midrule
+\tableinput report_assets/generated/trace_slides.tex
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item C7 supplies the largest negative term, supporting ``healthy''
+\item a reversible defect contributes to C2, whose signal also feeds C9
+\item turning C2 off lowers the logit by 1.22 (twice its own term)
+\item decision tree: correct; logistic regression: same mistake
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Binarisation}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{itemize}
+\item \textbf{numbers}: cut at the training median $\to$ $x\le t$, $x>t$
+\item \textbf{categories}: one indicator per level; levels seen $<5$ times $\to$ ``rare levels''
+\item missing values: median / most frequent level
+\item statistics from the training part only
+\end{itemize}
+\medskip
+$|M|=28$ (Cleveland), $|M|=68$ (Credit)\\[0.3em]
+Also tried: terciles, entropy-based MDL cuts.
+\end{column}
+\begin{column}{0.48\textwidth}
+\small Share of sick patients on each side of the cut (seed 42):\\[0.3em]
+\begin{tabular}{lrrr}
+\toprule
+Feature & Cut & $\le t$ & $>t$\\
+\midrule
+age & 56 & 0.33 & 0.61\\
+max\_hr & 152 & 0.62 & 0.29\\
+st\_depression & 0.8 & 0.29 & 0.64\\
+vessels & 0 & 0.29 & 0.71\\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Disjunctive concepts}
+Context $\mathbb{K}=(G,M,I)$: training objects $G$, binary attributes $M$.
+\[
+\begin{aligned}
+B^{\lor}&=\{g \mid g \text{ has an attribute of } B\},\\
+A^{\lor}&=\{m \mid \text{every object with } m \text{ belongs to } A\}.
+\end{aligned}
+\]
+\begin{itemize}
+\item concept $(A,B)$: $A=B^{\lor}$, $B=A^{\lor}$ --- an \textbf{OR-group} $B$ and everyone who has at least one of its attributes
+\item bigger intent $\Rightarrow$ bigger extent
+\item we take all concepts with $|B|\le 3$, using bit sets:\\
+\quad About 1{,}400 candidates on Cleveland and 26{,}500 on Credit.
+\item selection: best concepts by F1 of the extent for each class, alternating classes, $N\le30$
+\end{itemize}
+\end{frame}
+
+\begin{frame}{How many concepts are needed?}
+\begin{center}
+\includegraphics[width=0.85\textwidth]{budget.png}
+\end{center}
+\begin{itemize}
+\item Cleveland: 5 concepts already give F1 0.737
+\item Credit: mean F1 rises with the tested budget
+\end{itemize}
+\end{frame}
+
+\begin{frame}{What matters? (one change at a time, $N=15$)}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\small
+\begin{tabular}{lcc}
+\toprule
+Setting & Cleveland & Credit\\
+\midrule
+Reference & 0.757 & 0.282\\
+Random start weights & 0.761 & 0.361\\
+Terciles & 0.763 & 0.348\\
+MDL cuts & 0.742 & 0.321\\
+Selection by purity & 0.713 & 0.151\\
+Selection $\alpha=0.75$ & 0.737 & \textbf{0.443}\\
+ReLU & \textbf{0.786} & 0.339\\
+$k=2$ & 0.776 & 0.391\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{itemize}
+\item Credit: purity-ranked concepts cover 23.4\% of train and yield F1 0.151
+\item Credit: $\alpha=0.75$ raises mean F1 from 0.282 to 0.443
+\item on Credit, random initialisation and terciles improve F1 over the reference
+\item $k=2$ improves mean F1 in the reference comparison
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Concept diagram (Cleveland, $N=10$)}
+\begin{center}
+\resizebox{\textwidth}{!}{\input{report_assets/generated/diagram_heart_10_slide.tex}}
+\end{center}
+\vspace{-0.6em}
+{\scriptsize Bottom: OR-groups of 2 attributes, top: of 3. $p$: share of sick patients. Red: more sick than average (0.46), blue: fewer. Numbers: trained weights.}
+\end{frame}
+
+\begin{frame}{What the neurons mean}
+\begin{itemize}
+\item \textbf{C2} at least one major vessel coloured on fluoroscopy \emph{or} reversible thallium defect: 70\% sick, weight $+1.62$
+\item \textbf{C3} any thallium defect: 78\% sick, $+1.05$
+\item \textbf{C7} normal thallium \emph{or} low ST depression: 29\% sick, $-1.81$
+\item \textbf{C6} largely overlaps its parent C3 and has the smallest gate (0.12)
+\end{itemize}
+\medskip
+\textbf{German Credit:} 5 groups with $\approx$50\% bad applicants, and 5 very broad groups covering 81--92\% of everyone
+These groups are from the ten-concept model at seed 42.
+\medskip
+
+\textbf{Caveat:} the closure adds attributes with tiny columns (``rare ECG levels'') with limited domain interpretation.
+\end{frame}
+\end{document}

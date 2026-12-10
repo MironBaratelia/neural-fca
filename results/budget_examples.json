@@ -1,0 +1,1307 @@
+{
+  "heart": {
+    "5": [
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent": 102,
+        "disease_or_risk": 0.20588235294117646,
+        "term": -1.7094835904813004
+      },
+      {
+        "intent": [
+          "0 < vessels",
+          "thal=reversible defect"
+        ],
+        "extent": 102,
+        "disease_or_risk": 0.696078431372549,
+        "term": 2.3831069755799166
+      },
+      {
+        "intent": [
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent": 79,
+        "disease_or_risk": 0.7848101265822784,
+        "term": 1.6831306715355554
+      },
+      {
+        "intent": [
+          "chest_pain=typical angina",
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent": 106,
+        "disease_or_risk": 0.20754716981132076,
+        "term": -2.233000586989785
+      },
+      {
+        "intent": [
+          "exercise_angina=1",
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent": 96,
+        "disease_or_risk": 0.71875,
+        "term": 2.3218918542636846
+      }
+    ],
+    "10": [
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent": 102,
+        "disease_or_risk": 0.20588235294117646,
+        "term": -0.812339099484435
+      },
+      {
+        "intent": [
+          "0 < vessels",
+          "thal=reversible defect"
+        ],
+        "extent": 102,
+        "disease_or_risk": 0.696078431372549,
+        "term": 1.6175728813267445
+      },
+      {
+        "intent": [
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent": 79,
+        "disease_or_risk": 0.7848101265822784,
+        "term": 1.0453488322892568
+      },
+      {
+        "intent": [
+          "chest_pain=atypical angina",
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent": 107,
+        "disease_or_risk": 0.22429906542056074,
+        "term": -1.0014753111335974
+      },
+      {
+        "intent": [
+          "chest_pain=typical angina",
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent": 106,
+        "disease_or_risk": 0.20754716981132076,
+        "term": -2.248685868834359
+      },
+      {
+        "intent": [
+          "chest_pain=typical angina",
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent": 87,
+        "disease_or_risk": 0.7471264367816092,
+        "term": 1.2308597688417882
+      },
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "st_depression <= 0.8",
+          "thal=normal"
+        ],
+        "extent": 130,
+        "disease_or_risk": 0.2923076923076923,
+        "term": -1.8106431433444332
+      },
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "st_slope=upsloping",
+          "thal=normal"
+        ],
+        "extent": 125,
+        "disease_or_risk": 0.28,
+        "term": -1.7407952899865926
+      },
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "0 < vessels",
+          "thal=reversible defect"
+        ],
+        "extent": 103,
+        "disease_or_risk": 0.6893203883495146,
+        "term": 2.179540174206554
+      },
+      {
+        "intent": [
+          "exercise_angina=1",
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent": 96,
+        "disease_or_risk": 0.71875,
+        "term": 1.6945263405966657
+      }
+    ],
+    "20": [
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent": 102,
+        "disease_or_risk": 0.20588235294117646,
+        "term": 1.59530324315802
+      },
+      {
+        "intent": [
+          "0 < vessels",
+          "thal=reversible defect"
+        ],
+        "extent": 102,
+        "disease_or_risk": 0.696078431372549,
+        "term": 1.4203771722035516
+      },
+      {
+        "intent": [
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent": 79,
+        "disease_or_risk": 0.7848101265822784,
+        "term": 0.10147193250108928
+      },
+      {
+        "intent": [
+          "chest_pain=asymptomatic",
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent": 111,
+        "disease_or_risk": 0.6666666666666666,
+        "term": 1.3871381243419096
+      },
+      {
+        "intent": [
+          "chest_pain=atypical angina",
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent": 107,
+        "disease_or_risk": 0.22429906542056074,
+        "term": -0.6465425578453733
+      },
+      {
+        "intent": [
+          "chest_pain=non-anginal pain",
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent": 117,
+        "disease_or_risk": 0.26495726495726496,
+        "term": -2.686826996013996
+      },
+      {
+        "intent": [
+          "chest_pain=typical angina",
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent": 106,
+        "disease_or_risk": 0.20754716981132076,
+        "term": -3.0485616270151437
+      },
+      {
+        "intent": [
+          "chest_pain=typical angina",
+          "exercise_angina=1",
+          "thal=reversible defect"
+        ],
+        "extent": 98,
+        "disease_or_risk": 0.7040816326530612,
+        "term": 1.8758423956744248
+      },
+      {
+        "intent": [
+          "chest_pain=typical angina",
+          "0 < vessels",
+          "thal=reversible defect"
+        ],
+        "extent": 106,
+        "disease_or_risk": 0.6792452830188679,
+        "term": 2.4512305376844608
+      },
+      {
+        "intent": [
+          "chest_pain=typical angina",
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent": 87,
+        "disease_or_risk": 0.7471264367816092,
+        "term": 0.5710741702924023
+      },
+      {
+        "intent": [
+          "fasting_sugar=1",
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent": 119,
+        "disease_or_risk": 0.2773109243697479,
+        "term": -0.20619467498835664
+      },
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "152 < max_hr",
+          "thal=normal"
+        ],
+        "extent": 125,
+        "disease_or_risk": 0.288,
+        "term": -0.37352449206416316
+      },
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "st_depression <= 0.8",
+          "thal=normal"
+        ],
+        "extent": 130,
+        "disease_or_risk": 0.2923076923076923,
+        "term": -2.0825472854754135
+      },
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "st_slope=downsloping",
+          "thal=normal"
+        ],
+        "extent": 109,
+        "disease_or_risk": 0.23853211009174313,
+        "term": -2.2781242722355675
+      },
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "st_slope=upsloping",
+          "thal=normal"
+        ],
+        "extent": 125,
+        "disease_or_risk": 0.28,
+        "term": -2.502925294859559
+      },
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "0 < vessels",
+          "thal=reversible defect"
+        ],
+        "extent": 103,
+        "disease_or_risk": 0.6893203883495146,
+        "term": 2.0764288588024393
+      },
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "thal=fixed defect",
+          "thal=normal"
+        ],
+        "extent": 112,
+        "disease_or_risk": 0.25,
+        "term": -0.6436259257219521
+      },
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent": 80,
+        "disease_or_risk": 0.775,
+        "term": 0.5974335625311882
+      },
+      {
+        "intent": [
+          "exercise_angina=1",
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent": 96,
+        "disease_or_risk": 0.71875,
+        "term": 0.44110553301641553
+      },
+      {
+        "intent": [
+          "0 < vessels",
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent": 106,
+        "disease_or_risk": 0.6792452830188679,
+        "term": 1.368660455934562
+      }
+    ],
+    "30": [
+      {
+        "intent": [
+          "chest_pain=asymptomatic",
+          "thal=reversible defect"
+        ],
+        "extent": 108,
+        "disease_or_risk": 0.6666666666666666,
+        "term": 1.3011553350740237
+      },
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent": 102,
+        "disease_or_risk": 0.20588235294117646,
+        "term": 1.436044839103885
+      },
+      {
+        "intent": [
+          "exercise_angina=1",
+          "thal=reversible defect"
+        ],
+        "extent": 91,
+        "disease_or_risk": 0.7252747252747253,
+        "term": 0.5006179603718071
+      },
+      {
+        "intent": [
+          "0 < vessels",
+          "thal=reversible defect"
+        ],
+        "extent": 102,
+        "disease_or_risk": 0.696078431372549,
+        "term": 0.9377838853070535
+      },
+      {
+        "intent": [
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent": 79,
+        "disease_or_risk": 0.7848101265822784,
+        "term": 0.8210542268908297
+      },
+      {
+        "intent": [
+          "chest_pain=asymptomatic",
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent": 111,
+        "disease_or_risk": 0.6666666666666666,
+        "term": 1.403264675211255
+      },
+      {
+        "intent": [
+          "chest_pain=atypical angina",
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent": 107,
+        "disease_or_risk": 0.22429906542056074,
+        "term": -2.2120110851423007
+      },
+      {
+        "intent": [
+          "chest_pain=non-anginal pain",
+          "resting_ecg=rare levels",
+          "vessels <= 0"
+        ],
+        "extent": 129,
+        "disease_or_risk": 0.3178294573643411,
+        "term": -1.3363616663017857
+      },
+      {
+        "intent": [
+          "chest_pain=non-anginal pain",
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent": 117,
+        "disease_or_risk": 0.26495726495726496,
+        "term": -1.6246443110616415
+      },
+      {
+        "intent": [
+          "chest_pain=typical angina",
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent": 106,
+        "disease_or_risk": 0.20754716981132076,
+        "term": -2.9778627143515997
+      },
+      {
+        "intent": [
+          "chest_pain=typical angina",
+          "exercise_angina=1",
+          "thal=reversible defect"
+        ],
+        "extent": 98,
+        "disease_or_risk": 0.7040816326530612,
+        "term": 1.16340442629926
+      },
+      {
+        "intent": [
+          "chest_pain=typical angina",
+          "st_depression <= 0.8",
+          "st_slope=upsloping"
+        ],
+        "extent": 118,
+        "disease_or_risk": 0.2966101694915254,
+        "term": -2.6533325398028347
+      },
+      {
+        "intent": [
+          "chest_pain=typical angina",
+          "0 < vessels",
+          "thal=reversible defect"
+        ],
+        "extent": 106,
+        "disease_or_risk": 0.6792452830188679,
+        "term": 2.2121203734375747
+      },
+      {
+        "intent": [
+          "chest_pain=typical angina",
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent": 87,
+        "disease_or_risk": 0.7471264367816092,
+        "term": 0.8826179115582153
+      },
+      {
+        "intent": [
+          "resting_bp <= 130",
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent": 142,
+        "disease_or_risk": 0.3591549295774648,
+        "term": -1.703413859899937
+      },
+      {
+        "intent": [
+          "cholesterol <= 243",
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent": 141,
+        "disease_or_risk": 0.3475177304964539,
+        "term": -1.701244962238428
+      },
+      {
+        "intent": [
+          "fasting_sugar=1",
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent": 119,
+        "disease_or_risk": 0.2773109243697479,
+        "term": -1.0083596490106876
+      },
+      {
+        "intent": [
+          "resting_ecg=normal",
+          "resting_ecg=rare levels",
+          "thal=normal"
+        ],
+        "extent": 139,
+        "disease_or_risk": 0.3381294964028777,
+        "term": -1.5978514905327657
+      },
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "152 < max_hr",
+          "thal=normal"
+        ],
+        "extent": 125,
+        "disease_or_risk": 0.288,
+        "term": -0.5698636277146256
+      },
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "exercise_angina=1",
+          "thal=reversible defect"
+        ],
+        "extent": 92,
+        "disease_or_risk": 0.717391304347826,
+        "term": 1.1652402763088392
+      },
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "st_depression <= 0.8",
+          "thal=normal"
+        ],
+        "extent": 130,
+        "disease_or_risk": 0.2923076923076923,
+        "term": -0.253790431034837
+      },
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "st_slope=downsloping",
+          "thal=normal"
+        ],
+        "extent": 109,
+        "disease_or_risk": 0.23853211009174313,
+        "term": -1.1111441881246407
+      },
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "st_slope=upsloping",
+          "thal=normal"
+        ],
+        "extent": 125,
+        "disease_or_risk": 0.28,
+        "term": -1.9168857208687302
+      },
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "0 < vessels",
+          "thal=reversible defect"
+        ],
+        "extent": 103,
+        "disease_or_risk": 0.6893203883495146,
+        "term": 2.2112903777786
+      },
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "thal=fixed defect",
+          "thal=normal"
+        ],
+        "extent": 112,
+        "disease_or_risk": 0.25,
+        "term": -0.45112661240825846
+      },
+      {
+        "intent": [
+          "resting_ecg=rare levels",
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent": 80,
+        "disease_or_risk": 0.775,
+        "term": 1.3262085271105464
+      },
+      {
+        "intent": [
+          "exercise_angina=1",
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent": 96,
+        "disease_or_risk": 0.71875,
+        "term": 0.7182565087566329
+      },
+      {
+        "intent": [
+          "st_slope=downsloping",
+          "0 < vessels",
+          "thal=reversible defect"
+        ],
+        "extent": 105,
+        "disease_or_risk": 0.6761904761904762,
+        "term": 2.705041118067863
+      },
+      {
+        "intent": [
+          "st_slope=downsloping",
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent": 83,
+        "disease_or_risk": 0.7590361445783133,
+        "term": 0.8748462116331288
+      },
+      {
+        "intent": [
+          "0 < vessels",
+          "thal=fixed defect",
+          "thal=reversible defect"
+        ],
+        "extent": 106,
+        "disease_or_risk": 0.6792452830188679,
+        "term": 1.016983443048054
+      }
+    ]
+  },
+  "credit": {
+    "5": [
+      {
+        "intent": [
+          "checking=negative balance",
+          "history=bank credits repaid",
+          "other_installment=bank"
+        ],
+        "extent": 227,
+        "disease_or_risk": 0.4889867841409692,
+        "term": 0.6640754935366959
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "history=no prior credit or all repaid",
+          "other_installment=bank"
+        ],
+        "extent": 229,
+        "disease_or_risk": 0.5021834061135371,
+        "term": 0.7118877147351623
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "employment=under 1 year",
+          "other_installment=bank"
+        ],
+        "extent": 282,
+        "disease_or_risk": 0.46099290780141844,
+        "term": 0.601819464141743
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "status=single man",
+          "job=skilled employee"
+        ],
+        "extent": 542,
+        "disease_or_risk": 0.27121771217712176,
+        "term": -1.1049587516833141
+      },
+      {
+        "intent": [
+          "history=critical account or external credits",
+          "history=current credits paid on time",
+          "history=past delays"
+        ],
+        "extent": 550,
+        "disease_or_risk": 0.2727272727272727,
+        "term": -1.0828033635958412
+      }
+    ],
+    "10": [
+      {
+        "intent": [
+          "checking=negative balance",
+          "history=bank credits repaid",
+          "other_installment=bank"
+        ],
+        "extent": 227,
+        "disease_or_risk": 0.4889867841409692,
+        "term": 0.37684003024833557
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "history=no prior credit or all repaid",
+          "other_installment=bank"
+        ],
+        "extent": 229,
+        "disease_or_risk": 0.5021834061135371,
+        "term": 0.4219626866598333
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "purpose=business",
+          "other_installment=bank"
+        ],
+        "extent": 262,
+        "disease_or_risk": 0.4580152671755725,
+        "term": 0.2770275488229976
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "purpose=repairs",
+          "other_installment=bank"
+        ],
+        "extent": 229,
+        "disease_or_risk": 0.4847161572052402,
+        "term": 0.35496250532287094
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "employment=under 1 year",
+          "other_installment=bank"
+        ],
+        "extent": 282,
+        "disease_or_risk": 0.46099290780141844,
+        "term": 0.30722018898796133
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "history=current credits paid on time",
+          "status=single man"
+        ],
+        "extent": 549,
+        "disease_or_risk": 0.28233151183970856,
+        "term": -0.5461132381718917
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "purpose=repairs",
+          "other_installment=none"
+        ],
+        "extent": 527,
+        "disease_or_risk": 0.2637571157495256,
+        "term": -0.6946693921951
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "status=single man",
+          "property=real estate"
+        ],
+        "extent": 487,
+        "disease_or_risk": 0.24229979466119098,
+        "term": -0.7751265442326264
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "status=single man",
+          "job=skilled employee"
+        ],
+        "extent": 542,
+        "disease_or_risk": 0.27121771217712176,
+        "term": -0.6264934015465465
+      },
+      {
+        "intent": [
+          "history=critical account or external credits",
+          "history=current credits paid on time",
+          "history=past delays"
+        ],
+        "extent": 550,
+        "disease_or_risk": 0.2727272727272727,
+        "term": -0.5405747856503272
+      }
+    ],
+    "20": [
+      {
+        "intent": [
+          "checking=negative balance",
+          "history=bank credits repaid",
+          "other_installment=bank"
+        ],
+        "extent": 227,
+        "disease_or_risk": 0.4889867841409692,
+        "term": 0.21247551102257406
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "history=no prior credit or all repaid",
+          "other_installment=bank"
+        ],
+        "extent": 229,
+        "disease_or_risk": 0.5021834061135371,
+        "term": 0.24478362852435012
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "purpose=business",
+          "other_installment=bank"
+        ],
+        "extent": 262,
+        "disease_or_risk": 0.4580152671755725,
+        "term": 0.14556637139464298
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "purpose=education",
+          "other_installment=bank"
+        ],
+        "extent": 231,
+        "disease_or_risk": 0.4805194805194805,
+        "term": 0.19340926057930866
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "purpose=other purpose",
+          "other_installment=bank"
+        ],
+        "extent": 219,
+        "disease_or_risk": 0.4931506849315068,
+        "term": 0.21585358856621625
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "purpose=repairs",
+          "other_installment=bank"
+        ],
+        "extent": 229,
+        "disease_or_risk": 0.4847161572052402,
+        "term": 0.1999493884004635
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "employment=under 1 year",
+          "other_installment=bank"
+        ],
+        "extent": 282,
+        "disease_or_risk": 0.46099290780141844,
+        "term": 0.1609076637695206
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "employment=under 1 year",
+          "job=management or highly qualified"
+        ],
+        "extent": 292,
+        "disease_or_risk": 0.4383561643835616,
+        "term": 0.10007046650521631
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "debtors=co-applicant",
+          "other_installment=bank"
+        ],
+        "extent": 229,
+        "disease_or_risk": 0.4847161572052402,
+        "term": 0.2025863859649992
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "other_installment=bank",
+          "housing=free"
+        ],
+        "extent": 252,
+        "disease_or_risk": 0.4642857142857143,
+        "term": 0.1582144991961173
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "duration <= 18",
+          "purpose=rare levels"
+        ],
+        "extent": 433,
+        "disease_or_risk": 0.20092378752886836,
+        "term": -0.5155784747986012
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "history=critical account or external credits",
+          "residence <= 3"
+        ],
+        "extent": 498,
+        "disease_or_risk": 0.25502008032128515,
+        "term": -0.3945706583353716
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "history=current credits paid on time",
+          "status=single man"
+        ],
+        "extent": 549,
+        "disease_or_risk": 0.28233151183970856,
+        "term": -0.2960470813587016
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "purpose=radio or TV",
+          "status=single man"
+        ],
+        "extent": 482,
+        "disease_or_risk": 0.24273858921161826,
+        "term": -0.40777307903728
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "purpose=repairs",
+          "other_installment=none"
+        ],
+        "extent": 527,
+        "disease_or_risk": 0.2637571157495256,
+        "term": -0.3586480123754864
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "status=single man",
+          "property=real estate"
+        ],
+        "extent": 487,
+        "disease_or_risk": 0.24229979466119098,
+        "term": -0.41632461326172265
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "status=single man",
+          "job=skilled employee"
+        ],
+        "extent": 542,
+        "disease_or_risk": 0.27121771217712176,
+        "term": -0.3346664846797775
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "property=real estate",
+          "job=skilled employee"
+        ],
+        "extent": 510,
+        "disease_or_risk": 0.2607843137254902,
+        "term": -0.37201665599944234
+      },
+      {
+        "intent": [
+          "history=critical account or external credits",
+          "history=current credits paid on time",
+          "history=past delays"
+        ],
+        "extent": 550,
+        "disease_or_risk": 0.2727272727272727,
+        "term": -0.3048963731002015
+      },
+      {
+        "intent": [
+          "purpose=repairs",
+          "other_installment=none",
+          "other_installment=store"
+        ],
+        "extent": 518,
+        "disease_or_risk": 0.2644787644787645,
+        "term": -0.3118612598728772
+      }
+    ],
+    "30": [
+      {
+        "intent": [
+          "checking=negative balance",
+          "other_installment=bank"
+        ],
+        "extent": 217,
+        "disease_or_risk": 0.4930875576036866,
+        "term": 0.3140424714664998
+      },
+      {
+        "intent": [
+          "checking=0-199 DM",
+          "checking=no checking account",
+          "residence <= 3"
+        ],
+        "extent": 516,
+        "disease_or_risk": 0.26744186046511625,
+        "term": -0.2859854571710547
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "history=bank credits repaid",
+          "employment=under 1 year"
+        ],
+        "extent": 251,
+        "disease_or_risk": 0.46215139442231074,
+        "term": 0.2436315231035277
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "history=bank credits repaid",
+          "other_installment=bank"
+        ],
+        "extent": 227,
+        "disease_or_risk": 0.4889867841409692,
+        "term": 0.235510273747365
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "history=no prior credit or all repaid",
+          "other_installment=bank"
+        ],
+        "extent": 229,
+        "disease_or_risk": 0.5021834061135371,
+        "term": 0.2668583398988735
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "purpose=business",
+          "other_installment=bank"
+        ],
+        "extent": 262,
+        "disease_or_risk": 0.4580152671755725,
+        "term": 0.1647533168491309
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "purpose=education",
+          "other_installment=bank"
+        ],
+        "extent": 231,
+        "disease_or_risk": 0.4805194805194805,
+        "term": 0.2142202729233993
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "purpose=other purpose",
+          "other_installment=bank"
+        ],
+        "extent": 219,
+        "disease_or_risk": 0.4931506849315068,
+        "term": 0.2265302044052471
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "purpose=repairs",
+          "other_installment=bank"
+        ],
+        "extent": 229,
+        "disease_or_risk": 0.4847161572052402,
+        "term": 0.21440391973332137
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "employment=under 1 year",
+          "other_installment=bank"
+        ],
+        "extent": 282,
+        "disease_or_risk": 0.46099290780141844,
+        "term": 0.18861782468026167
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "employment=under 1 year",
+          "job=management or highly qualified"
+        ],
+        "extent": 292,
+        "disease_or_risk": 0.4383561643835616,
+        "term": 0.17361655930457592
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "employment=unemployed",
+          "other_installment=bank"
+        ],
+        "extent": 232,
+        "disease_or_risk": 0.47844827586206895,
+        "term": 0.20141205561116185
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "status=divorced or separated man",
+          "other_installment=bank"
+        ],
+        "extent": 235,
+        "disease_or_risk": 0.4765957446808511,
+        "term": 0.20468087097668913
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "debtors=co-applicant",
+          "other_installment=bank"
+        ],
+        "extent": 229,
+        "disease_or_risk": 0.4847161572052402,
+        "term": 0.22212597455950436
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "other_installment=bank",
+          "housing=free"
+        ],
+        "extent": 252,
+        "disease_or_risk": 0.4642857142857143,
+        "term": 0.17498827449651083
+      },
+      {
+        "intent": [
+          "checking=negative balance",
+          "other_installment=bank",
+          "housing=rent"
+        ],
+        "extent": 285,
+        "disease_or_risk": 0.43859649122807015,
+        "term": 0.13204500760914692
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "duration <= 18",
+          "purpose=rare levels"
+        ],
+        "extent": 433,
+        "disease_or_risk": 0.20092378752886836,
+        "term": -0.5149419170919414
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "history=critical account or external credits",
+          "residence <= 3"
+        ],
+        "extent": 498,
+        "disease_or_risk": 0.25502008032128515,
+        "term": -0.3873700801232986
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "history=current credits paid on time",
+          "status=single man"
+        ],
+        "extent": 549,
+        "disease_or_risk": 0.28233151183970856,
+        "term": -0.2627994405827255
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "purpose=furniture",
+          "status=single man"
+        ],
+        "extent": 479,
+        "disease_or_risk": 0.24217118997912318,
+        "term": -0.3747256906550871
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "purpose=radio or TV",
+          "status=single man"
+        ],
+        "extent": 482,
+        "disease_or_risk": 0.24273858921161826,
+        "term": -0.38951508230886367
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "purpose=repairs",
+          "other_installment=none"
+        ],
+        "extent": 527,
+        "disease_or_risk": 0.2637571157495256,
+        "term": -0.34429383712477724
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "employment=1-3 years",
+          "status=single man"
+        ],
+        "extent": 491,
+        "disease_or_risk": 0.2505091649694501,
+        "term": -0.3547200480124907
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "status=single man",
+          "property=real estate"
+        ],
+        "extent": 487,
+        "disease_or_risk": 0.24229979466119098,
+        "term": -0.40032859179636093
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "status=single man",
+          "job=skilled employee"
+        ],
+        "extent": 542,
+        "disease_or_risk": 0.27121771217712176,
+        "term": -0.30932672892599206
+      },
+      {
+        "intent": [
+          "checking=no checking account",
+          "property=real estate",
+          "job=skilled employee"
+        ],
+        "extent": 510,
+        "disease_or_risk": 0.2607843137254902,
+        "term": -0.35861157323239096
+      },
+      {
+        "intent": [
+          "history=critical account or external credits",
+          "history=current credits paid on time",
+          "history=past delays"
+        ],
+        "extent": 550,
+        "disease_or_risk": 0.2727272727272727,
+        "term": -0.2779723359659183
+      },
+      {
+        "intent": [
+          "history=critical account or external credits",
+          "history=current credits paid on time",
+          "property=real estate"
+        ],
+        "extent": 518,
+        "disease_or_risk": 0.26833976833976836,
+        "term": -0.31926576320364
+      },
+      {
+        "intent": [
+          "purpose=furniture",
+          "purpose=repairs",
+          "other_installment=none"
+        ],
+        "extent": 513,
+        "disease_or_risk": 0.2651072124756335,
+        "term": -0.27862733061256784
+      },
+      {
+        "intent": [
+          "purpose=repairs",
+          "other_installment=none",
+          "other_installment=store"
+        ],
+        "extent": 518,
+        "disease_or_risk": 0.2644787644787645,
+        "term": -0.27991234685266186
+      }
+    ]
+  }
+}

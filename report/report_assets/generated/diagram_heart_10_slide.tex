@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=stealth]
+\node[draw,rounded corners,fill=neg!54,align=center,font=\tiny,text width=2.05cm,inner sep=2pt] (c0) at (4.50,0.00) {\textbf{C1}\\ resting\_ecg=rare levels $\lor$ thal=normal\\ $p=0.21$};
+\node[draw,rounded corners,fill=pos!51,align=center,font=\tiny,text width=2.05cm,inner sep=2pt] (c1) at (6.75,0.00) {\textbf{C2}\\ 0 $<$ vessels $\lor$ thal=reversible defect\\ $p=0.70$};
+\node[draw,rounded corners,fill=pos!67,align=center,font=\tiny,text width=2.05cm,inner sep=2pt] (c2) at (9.00,0.00) {\textbf{C3}\\ thal=fixed defect $\lor$ thal=reversible defect\\ $p=0.78$};
+\node[draw,rounded corners,fill=neg!50,align=center,font=\tiny,text width=2.05cm,inner sep=2pt] (c3) at (0.00,3.30) {\textbf{C4}\\ chest\_pain=atypical angina $\lor$ resting\_ecg=rare levels $\lor$ thal=normal\\ $p=0.22$};
+\node[draw,rounded corners,fill=neg!53,align=center,font=\tiny,text width=2.05cm,inner sep=2pt] (c4) at (2.25,3.30) {\textbf{C5}\\ chest\_pain=typical angina $\lor$ resting\_ecg=rare levels $\lor$ thal=normal\\ $p=0.21$};
+\node[draw,rounded corners,fill=pos!60,align=center,font=\tiny,text width=2.05cm,inner sep=2pt] (c5) at (4.50,3.30) {\textbf{C6}\\ chest\_pain=typical angina $\lor$ thal=fixed defect $\lor$ thal=reversible defect\\ $p=0.75$};
+\node[draw,rounded corners,fill=neg!39,align=center,font=\tiny,text width=2.05cm,inner sep=2pt] (c6) at (6.75,3.30) {\textbf{C7}\\ resting\_ecg=rare levels $\lor$ st\_depression $\le$ 0.8 $\lor$ thal=normal\\ $p=0.29$};
+\node[draw,rounded corners,fill=neg!41,align=center,font=\tiny,text width=2.05cm,inner sep=2pt] (c7) at (9.00,3.30) {\textbf{C8}\\ resting\_ecg=rare levels $\lor$ st\_slope=upsloping $\lor$ thal=normal\\ $p=0.28$};
+\node[draw,rounded corners,fill=pos!50,align=center,font=\tiny,text width=2.05cm,inner sep=2pt] (c8) at (11.25,3.30) {\textbf{C9}\\ resting\_ecg=rare levels $\lor$ 0 $<$ vessels $\lor$ thal=reversible defect\\ $p=0.69$};
+\node[draw,rounded corners,fill=pos!55,align=center,font=\tiny,text width=2.05cm,inner sep=2pt] (c9) at (13.50,3.30) {\textbf{C10}\\ exercise\_angina=1 $\lor$ thal=fixed defect $\lor$ thal=reversible defect\\ $p=0.72$};
+\draw[->,gray!70,thick] (c0.north) -- node[pos=0.75,fill=white,inner sep=1pt,font=\tiny] {1.48} (c3.south);
+\draw[->,gray!70,thick] (c0.north) -- node[pos=0.75,fill=white,inner sep=1pt,font=\tiny] {3.27} (c4.south);
+\draw[->,gray!70,thick] (c2.north) -- node[pos=0.75,fill=white,inner sep=1pt,font=\tiny] {1.69} (c5.south);
+\draw[->,gray!70,thick] (c0.north) -- node[pos=0.75,fill=white,inner sep=1pt,font=\tiny] {3.53} (c6.south);
+\draw[->,gray!70,thick] (c0.north) -- node[pos=0.75,fill=white,inner sep=1pt,font=\tiny] {1.43} (c7.south);
+\draw[->,gray!70,thick] (c1.north) -- node[pos=0.75,fill=white,inner sep=1pt,font=\tiny] {2.82} (c8.south);
+\draw[->,gray!70,thick] (c2.north) -- node[pos=0.75,fill=white,inner sep=1pt,font=\tiny] {1.03} (c9.south);
+\end{tikzpicture}

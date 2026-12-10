@@ -1,0 +1,36 @@
+\begin{longtable}{r p{0.68\textwidth} r r r}
+\toprule
+ID & Intent $B$ (disjunction of attributes) & $|A|$ & $p$ & $w_{\text{out}}$\\
+\midrule\endhead
+C1 & checking=negative balance $\lor$ other\_installment=bank & 217 & 0.49 & +0.31\\
+C2 & checking=0-199 DM $\lor$ checking=no checking account $\lor$ residence $\le$ 3 & 516 & 0.27 & -0.29\\
+C3 & checking=negative balance $\lor$ history=bank credits repaid $\lor$ employment=under 1 year & 251 & 0.46 & +0.24\\
+C4 & checking=negative balance $\lor$ history=bank credits repaid $\lor$ other\_installment=bank & 227 & 0.49 & +0.24\\
+C5 & checking=negative balance $\lor$ history=no prior credit or all repaid $\lor$ other\_installment=bank & 229 & 0.50 & +0.27\\
+C6 & checking=negative balance $\lor$ purpose=business $\lor$ other\_installment=bank & 262 & 0.46 & +0.16\\
+C7 & checking=negative balance $\lor$ purpose=education $\lor$ other\_installment=bank & 231 & 0.48 & +0.21\\
+C8 & checking=negative balance $\lor$ purpose=other purpose $\lor$ other\_installment=bank & 219 & 0.49 & +0.23\\
+C9 & checking=negative balance $\lor$ purpose=repairs $\lor$ other\_installment=bank & 229 & 0.48 & +0.21\\
+C10 & checking=negative balance $\lor$ employment=under 1 year $\lor$ other\_installment=bank & 282 & 0.46 & +0.19\\
+C11 & checking=negative balance $\lor$ employment=under 1 year $\lor$ job=management or highly qualified & 292 & 0.44 & +0.17\\
+C12 & checking=negative balance $\lor$ employment=unemployed $\lor$ other\_installment=bank & 232 & 0.48 & +0.20\\
+C13 & checking=negative balance $\lor$ status=divorced or separated man $\lor$ other\_installment=bank & 235 & 0.48 & +0.20\\
+C14 & checking=negative balance $\lor$ debtors=co-applicant $\lor$ other\_installment=bank & 229 & 0.48 & +0.22\\
+C15 & checking=negative balance $\lor$ other\_installment=bank $\lor$ housing=free & 252 & 0.46 & +0.17\\
+C16 & checking=negative balance $\lor$ other\_installment=bank $\lor$ housing=rent & 285 & 0.44 & +0.13\\
+C17 & checking=no checking account $\lor$ duration $\le$ 18 $\lor$ purpose=rare levels & 433 & 0.20 & -0.51\\
+C18 & checking=no checking account $\lor$ history=critical account or external credits $\lor$ residence $\le$ 3 & 498 & 0.26 & -0.39\\
+C19 & checking=no checking account $\lor$ history=current credits paid on time $\lor$ status=single man & 549 & 0.28 & -0.26\\
+C20 & checking=no checking account $\lor$ purpose=furniture $\lor$ status=single man & 479 & 0.24 & -0.37\\
+C21 & checking=no checking account $\lor$ purpose=radio or TV $\lor$ status=single man & 482 & 0.24 & -0.39\\
+C22 & checking=no checking account $\lor$ purpose=repairs $\lor$ other\_installment=none & 527 & 0.26 & -0.34\\
+C23 & checking=no checking account $\lor$ employment=1-3 years $\lor$ status=single man & 491 & 0.25 & -0.35\\
+C24 & checking=no checking account $\lor$ status=single man $\lor$ property=real estate & 487 & 0.24 & -0.40\\
+C25 & checking=no checking account $\lor$ status=single man $\lor$ job=skilled employee & 542 & 0.27 & -0.31\\
+C26 & checking=no checking account $\lor$ property=real estate $\lor$ job=skilled employee & 510 & 0.26 & -0.36\\
+C27 & history=critical account or external credits $\lor$ history=current credits paid on time $\lor$ history=past delays & 550 & 0.27 & -0.28\\
+C28 & history=critical account or external credits $\lor$ history=current credits paid on time $\lor$ property=real estate & 518 & 0.27 & -0.32\\
+C29 & purpose=furniture $\lor$ purpose=repairs $\lor$ other\_installment=none & 513 & 0.27 & -0.28\\
+C30 & purpose=repairs $\lor$ other\_installment=none $\lor$ other\_installment=store & 518 & 0.26 & -0.28\\
+\bottomrule
+\end{longtable}

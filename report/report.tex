@@ -1,0 +1,549 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{preamble}
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+\graphicspath{{../results/}}
+\definecolor{pos}{HTML}{C0504D}
+\definecolor{neg}{HTML}{4F81BD}
+\captionsetup{font=small,labelfont=bf}
+
+\title{Neural FCA with Concept Gates}
+\author{Miron Baratelia, Kirill Lavrinenko\\ \small Ordered Sets for Data Analysis, HSE University}
+\date{December 2026}
+\sloppy
+
+\makeatletter\let\tableinput\@@input\makeatother
+\begin{document}
+\selectlanguage{english}
+\maketitle
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+%=====================================================================
+\section{Task}
+%=====================================================================
+The assignment (\url{https://github.com/MariiaZueva/neuralFCA}) asks to binarise a dataset, build a formal context,
+find disjunctive concepts, turn the best of them into a neural network, train it and compare it with standard models.
+Our research question:
+\begin{quote}
+\emph{Can a trainable gate show which concept neurons can be removed without losing quality?}
+\end{quote}
+The code is in the \texttt{neural\_fca/src/} package: \texttt{data.py} and \texttt{scaling.py} (data and binarisation),
+\texttt{concepts.py} and \texttt{models.py} (concepts and network), \texttt{experiments.py} (all runs) and \texttt{validate.py} (checks). Experiment results are stored in \texttt{neural\_fca/results/}.
+
+%=====================================================================
+\section{Data}
+%=====================================================================
+\begin{table}[H]
+\centering
+\caption{Datasets.}
+\small
+\begin{tabular}{lrrrrl}
+\toprule
+Dataset & Rows & Features & Positive & Missing & Target\\
+\midrule
+Cleveland Heart Disease & 303 & 13 (6 numeric) & 46\% & 6 cells & disease (diagnosis 1--4)\\
+German Credit & 1000 & 20 (7 numeric) & 30\% & 0 & bad credit risk\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+German Credit categories are stored as UCI codes; we translate them into readable labels. Because only 30\% of credit
+applicants are ``bad'', accuracy is misleading (always saying ``good'' gives $0.70$), so \textbf{F1 is the main metric}.
+
+Each dataset is split three times (seeds 42, 43, 44) into 60\% train, 20\% validation and 20\% test, stratified by class.
+All models use the same splits. The main comparison uses the same median encoding for every model. We report mean $\pm$ standard deviation over the three splits.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{eda_heart_numeric.png}\hfill
+\includegraphics[width=0.49\textwidth]{eda_credit_numeric.png}
+\caption{Numeric features by class: Cleveland (left), German Credit (right).}
+\end{figure}
+
+%=====================================================================
+\section{Binarisation}
+%=====================================================================
+All statistics are computed on the training part only.
+\begin{itemize}
+\item \textbf{Numbers}: cut at the training median into two intervals, $x\le t$ and $x>t$. Missing values get the median.
+\item \textbf{Categories}: one indicator per level. Levels seen fewer than 5 times are merged into ``rare levels''.
+Missing values get the most frequent level.
+\item \textbf{Binary features}: one indicator.
+\end{itemize}
+The training median is a simple reference cut. Ties can make the groups unequal.
+Table~\ref{tab:cuts} reports the observed training associations on each side.
+For credit, several cuts carry little signal (e.g.\ amount: 28\% vs.\ 32\% bad).
+We also tried terciles and entropy-based MDL cuts (Section~\ref{sec:ablations}).
+The final number of attributes is $|M|=28$ for Cleveland and $|M|=68$ for German Credit.
+
+\begin{table}[H]
+\centering
+\caption{Median cuts for seed 42 and the share of positives on each side (train).}
+\label{tab:cuts}
+\small
+\begin{tabular}{lrrr@{\hspace{2.5em}}lrrr}
+\toprule
+\multicolumn{4}{c}{Cleveland} & \multicolumn{4}{c}{German Credit}\\
+Feature & Cut & $\le t$ & $>t$ & Feature & Cut & $\le t$ & $>t$\\
+\midrule
+age & 56 & 0.33 & 0.61 & duration & 18 & 0.23 & 0.39\\
+resting\_bp & 130 & 0.40 & 0.55 & amount & 2281 & 0.28 & 0.32\\
+cholesterol & 243 & 0.40 & 0.52 & installment & 3 & 0.26 & 0.34\\
+max\_hr & 152 & 0.62 & 0.29 & residence & 3 & 0.29 & 0.31\\
+st\_depression & 0.8 & 0.29 & 0.64 & age & 33 & 0.34 & 0.25\\
+vessels & 0 & 0.29 & 0.71 & existing\_credits & 1 & 0.32 & 0.27\\
+ & & & & dependents & 1 & 0.29 & 0.33\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Method}
+%=====================================================================
+\subsection{Disjunctive concepts}
+The context is $\mathbb{K}=(G,M,I)$: training objects $G$, binary attributes $M$. For a set of attributes $B$ and objects $A$:
+\[
+B^{\lor}=\{g \mid g \text{ has at least one attribute of } B\},\qquad
+A^{\lor}=\{m \mid \text{every object with } m \text{ is in } A\}.
+\]
+A \emph{disjunctive concept} is a pair $(A,B)$ with $A=B^{\lor}$ and $B=A^{\lor}$. In simple words, $B$ is an OR-group of
+attributes and $A$ is everyone who has at least one of them. A bigger intent means a bigger extent.
+
+We find the nonempty concepts with $|B|\le k=3$: take every set of at most 3 attributes, compute the OR of their columns,
+skip empty or repeated extents, close each set, and retain only closed intents with $|B|\le k$. Columns are stored as bit sets, so this is fast:
+about 1,400 candidate concepts for Cleveland and 26,500 for German Credit. Measured build times are in the supplementary diagnostics.
+\texttt{src/validate.py} compares the result with a brute-force search.
+
+\subsection{Choosing concepts}
+For each class $c$ we score a concept by how well its extent predicts $c$:
+$\mathrm{F1}_c(A)=2|A\cap G_c|/(|A|+|G_c|)$. We take the best unused concept, switching between the two classes, until we have
+$N\le30$ concepts. We also compare purity $|A\cap G_c|/|A|$ and the score $\alpha\,\mathrm{precision}+(1-\alpha)\,\mathrm{recall}$.
+
+\subsection{Network}
+\begin{itemize}
+\item \textbf{Hidden neurons}: one per selected concept. Concepts with the same intent size form one level.
+\item \textbf{Concept edges}: from concept $p$ to concept $j$ if $B_p\subset B_j$ and no selected concept lies between them.
+\item \textbf{Input edges}: concept $j$ gets only the attributes of $B_j$ that its parents do not already have.
+\item \textbf{Output}: every concept sends its signal to one output logit.
+\end{itemize}
+\[
+z_j=\sum_{m} w_{mj}x_m+\sum_{p} e_{pj}h_p+b_j,\qquad h_j=\gamma_j\,\sigma(z_j),\qquad
+\text{logit}=\sum_j o_j h_j+c .
+\]
+Because the output is a sum, each prediction splits exactly into one term $o_jh_j$ per concept.
+
+\textbf{Starting weights} come from probabilities on the training set: $e_{pj}=P(A_j\mid A_p)$, which is always $1$ here
+(a parent's extent lies inside its child's); $w_{mj}=1$; $b_j=-0.5$; output weight $o_j=P(y{=}1\mid A_j)-P(y{=}0\mid A_j)$.
+
+\subsection{Our change: concept gates}
+Each neuron gets a gate $\gamma_j=\sigma(g_j)\in(0,1)$, starting at $0.9$. Loss = cross-entropy $+\ \lambda\cdot$(mean gate),
+which encourages smaller gates. Larger downstream weights can offset a small gate. Without gates, $\gamma_j=1$.
+
+\textbf{Pruning test}: train a gated network with 30 concepts (choose $\lambda\in\{0.01,0.1,0.5,1\}$ on validation), remove all
+neurons with gate below a threshold $\tau\in\{0.1,0.25,0.5,0.75\}$, and compare with a new network of the same size trained
+from scratch (``small''). We delete incident edges without rewiring or fine-tuning. The four thresholds are fixed before test evaluation.
+
+\subsection{Training and baselines}
+Adam with weight decay (AdamW), learning rate $0.01$, full batch, up to 5000 epochs. We keep the epoch with the lowest
+validation cross-entropy and stop after 1000 epochs without improvement. For pruning, choose the learning rate among 0.003, 0.01 and 0.03 using the reference budget and validation loss. The gated source and matched control share the chosen rate. Baselines use the same binary features: logistic regression,
+5-NN, decision tree (depth 5) and random forest (100 trees).
+
+%=====================================================================
+\section{Results}
+%=====================================================================
+\subsection{Quality}
+\begin{table}[H]
+\centering
+\caption{Test results, mean $\pm$ SD over 3 splits. Highest mean F1 and AUC in bold.}
+\label{tab:main}
+\small
+\begin{tabular}{lccc@{\hspace{1.5em}}ccc}
+\toprule
+& \multicolumn{3}{c}{Cleveland} & \multicolumn{3}{c}{German Credit}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & F1 & Accuracy & AUC & F1 & Accuracy & AUC\\
+\midrule
+\tableinput report_assets/generated/quality_report.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Cleveland}: The 30-concept Neural FCA has the highest mean AUC among the configurations in the table. Mean F1 is close to the leading baselines.
+The differences between the top models are smaller than the spread between splits.
+\item \textbf{German Credit}: Neural FCA ranks objects almost as well as logistic regression (AUC $0.730$ vs.\ $0.747$) but rarely
+predicts ``bad'': over three splits it finds 55 of 180 positive test instances, versus 80 for logistic regression. Counts are pooled across overlapping splits. Section~\ref{sec:interp}
+discusses a possible explanation.
+\item With a small penalty the gated network behaves almost like the plain one.
+\end{itemize}
+
+\subsection{Number of concepts $N$}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{budget.png}
+\caption{Test F1 vs.\ number of concepts. Dashed line: best baseline.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Size and cost of Neural FCA (mean over splits).}
+\small
+\begin{tabular}{lcccc@{\hspace{1.5em}}cccc}
+\toprule
+& \multicolumn{4}{c}{Cleveland} & \multicolumn{4}{c}{German Credit}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+$N$ & F1 & Params & Edges & Fit, s & F1 & Params & Edges & Fit, s\\
+\midrule
+\tableinput report_assets/generated/budget_report.tex
+\bottomrule
+\end{tabular}
+\end{table}
+On Cleveland the ungated mean F1 is 0.737 at 5 concepts and 0.769 at 30. On German Credit it rises from 0.204 to 0.388. Fit time excludes concept construction.
+Coverage is the fraction of training objects in the union of selected extents. At $N=5$ it averages 99.8\% on Cleveland and 99.6\% on German Credit. It rounds to 100.0\% at larger budgets.
+
+\textbf{Choosing $N$ on validation.} If $N\in\{5,10,20,30\}$ is chosen per split by the lowest validation cross-entropy, Neural FCA picks $N=20,30,30$ on Cleveland (test F1 $0.761\pm0.093$) and $N=30,30,20$ on German Credit ($0.395\pm0.096$). This is close to the fixed $N=30$ results in Table~\ref{tab:main}, so the reported comparison does not depend on picking $N$ by test score.
+
+\subsection{Other settings}\label{sec:ablations}
+Each row changes one thing in the reference setup ($N=15$, median cuts, F1 selection, probability-based weights, sigmoid, $k=3$).
+
+\begin{table}[H]
+\centering
+\caption{Test F1 for different settings ($N=15$). $\overline{|A|}$: mean extent size of the selected concepts.}
+\label{tab:ablations}
+\small
+\begin{tabular}{lcc@{\hspace{2em}}cc}
+\toprule
+& \multicolumn{2}{c}{Cleveland} & \multicolumn{2}{c}{German Credit}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Setting & F1 & $\overline{|A|}$ (of 181) & F1 & $\overline{|A|}$ (of 600)\\
+\midrule
+Reference & $0.757\pm0.085$ & 111 & $0.282\pm0.190$ & 395\\
+Random initial weights & $0.761\pm0.095$ & 111 & $0.361\pm0.117$ & 395\\
+Terciles instead of median & $0.763\pm0.086$ & 109 & $0.348\pm0.109$ & 400\\
+MDL cuts & $0.742\pm0.090$ & 111 & $0.321\pm0.078$ & 390\\
+Selection by purity & $0.713\pm0.062$ & 66 & $0.151\pm0.109$ & 42\\
+Selection $\alpha=0.5$ & $0.753\pm0.092$ & 117 & $0.373\pm0.089$ & 494\\
+Selection $\alpha=0.75$ & $0.737\pm0.057$ & 97 & $\mathbf{0.443\pm0.081}$ & 294\\
+ReLU & $\mathbf{0.786\pm0.092}$ & 111 & $0.339\pm0.157$ & 395\\
+GELU & $0.779\pm0.086$ & 111 & $0.328\pm0.143$ & 395\\
+$k=2$ & $0.776\pm0.108$ & 106 & $0.391\pm0.060$ & 372\\
+$k=4$ & $0.755\pm0.095$ & 113 & $0.348\pm0.064$ & 413\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Selection.} The union of the 15 purity-ranked extents covers 100\% of Cleveland training rows and 23.4\% of Credit training rows. On Credit, $\alpha=0.75$ raises F1 from 0.282 to 0.443, the largest observed lift in this ablation.
+\item \textbf{Binarisation}: terciles raise mean German Credit F1 from 0.282 to 0.348. MDL reduces the average binary width to about 23 and 55 attributes, respectively.
+\item \textbf{Initial weights}: random initialisation raises mean German Credit F1 from 0.282 to 0.361 in this setup. Probability-based weights give a readable initial interpretation.
+\item \textbf{Activation}: ReLU and GELU raise mean Cleveland F1 in this comparison. ReLU is faster on average than sigmoid. GELU is slower.
+\item \textbf{$k$}: the $k=2$ fit has higher mean F1 than the reference on both datasets. German Credit has about $11\times$ as many candidates at $k=4$ as at $k=3$.
+\end{itemize}
+
+\subsection{Does pruning by gates work?}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{pruning.png}
+\caption{Test F1 after pruning (green) and of same-size networks trained from scratch (blue).}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Pruning results, mean over 3 splits.}
+\small
+\begin{tabular}{llcccc}
+\toprule
+Dataset & $\tau$ & Kept & Source F1 & Pruned F1 & Matched F1\\
+\midrule
+\tableinput report_assets/generated/pruning_report.tex
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize At Cleveland $\tau=0.75$, one split kept no concepts. Its pruned intercept predicted all positive, while the train-fitted control intercept predicted all negative. On the other two splits, F1 is 0.765 vs.\ 0.807.
+\end{table}
+
+\textbf{Fixed-threshold results.} On Cleveland at $\tau=0.50$, the retained counts are 27, 15 and 30.
+The corresponding source-to-pruned F1 pairs are 0.846 to 0.846, 0.792 to 0.836, and 0.654 to 0.654.
+At $\tau=0.75$, mean F1 falls to 0.720. On German Credit, $\tau=0.75$ removes concepts on one split.
+There F1 falls from 0.444 to zero at the fixed 0.5 classification threshold, while AUC changes from 0.751 to 0.740.
+
+\subsection{Deletion from the same trained network}
+The size-matched model above addresses the practical choice of training a smaller network from scratch.
+It can differ in node identities, cover edges, gate parameters and training history. To compare rankings,
+we also delete from the same frozen checkpoint at exactly the retained count of the gate rule.
+We compare gates with 300 uniform random subsets per split and nontrivial retained count, and with a ranking
+by mean absolute validation-logit change when a single neuron is muted. The latter measures both direct
+and downstream effects. None of the deletion rules uses test labels to select a mask.
+
+\begin{table}[H]
+\centering
+\caption{Test F1 for nontrivial deletion from the same checkpoint. Random columns describe subsets within a split.}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Dataset & Seed & $\tau$ & Kept & Gate & Ablation & Random med. & Random P10--P90\\
+\midrule
+\tableinput report_assets/generated/same_source_table.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+At Cleveland $\tau=0.50$, gate deletion beats the random median in both splits that delete nodes.
+The ablation ranking matches gates on seed 43 and is below them on seed 42. On seed 42 at $\tau=0.75$,
+the ablation ranking is higher than the gate ranking. On the Credit split that deletes nodes, both rankings
+reach F1 zero while the random median is 0.465. These comparisons show no consistently superior ranking.
+
+The random percentiles describe sensitivity to the deletion mask on a fixed test set. Repeated masks and overlapping test
+splits do not provide independent datasets and the percentiles are not confidence intervals.
+For $\gamma_j>0$, multiplying every outgoing weight from neuron $j$ by $\gamma_j/\gamma'_j$ and replacing its
+gate by $\gamma'_j$ preserves all downstream preactivations and logits. The training penalty can favour one
+parameterisation, but gate magnitude alone does not identify a neuron's impact.
+
+\subsection{Selecting a threshold using validation only}
+An example selection policy retains the smallest network whose validation binary cross-entropy is at most 0.01
+above the source. It breaks ties by lower validation loss, then lower threshold. Include $\tau=0$, which keeps
+all nodes, as a fallback. The policy and same-source controls are follow-up diagnostics on the existing splits.
+
+\begin{table}[H]
+\centering
+\caption{Test F1 after selecting the pruning threshold using validation loss only.}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Dataset & Seed & Chosen $\tau$ & Kept & Source F1 & Selected F1\\
+\midrule
+\tableinput report_assets/generated/validation_policy_table.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rule removes concepts on two Cleveland splits and keeps the full network on the third and on all three
+Credit splits. This is a conservative result for this tolerance. Different tolerances must be assessed on
+new held-out data before drawing a general conclusion.
+
+%=====================================================================
+\section{Interpretation}\label{sec:interp}
+%=====================================================================
+Examples use the gated network with $N=10$ on seed 42. $p$ is the share of positives in a concept's extent
+(base rate: 0.46 for Cleveland, 0.30 for German Credit).
+
+\subsection{Interpretability across budgets}
+Report three descriptive measures: mean intent length (number of OR clauses), mean majority-class purity,
+and mean pairwise Jaccard overlap between training extents. The candidate pool is counted before selection.
+Selected levels count actual neurons, split by intent sizes 1, 2 and 3. Large overlap means the descriptions
+cover many of the same examples. These measures do not replace reading individual concepts.
+
+\begin{table}[H]
+\centering
+\caption{Interpretability and level counts across the three splits.}
+\small
+\begin{tabular}{@{}lrrlrrr@{}}
+\toprule
+Dataset & $N$ & Pool by level & Selected by level & Clauses & Purity & Jaccard\\
+\midrule
+\tableinput report_assets/generated/concept_profiles_table.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+On Cleveland, the move from 5 to 30 concepts increases both description length and overlap while lowering mean
+purity. The smallest model offers fewer, slightly shorter descriptions. On Credit the mean description has about
+three clauses at every budget, and purity increases slightly with $N$. A lower budget therefore makes the
+network smaller on both datasets, while its effect on the descriptions depends on the data. The notebook lists
+an example from each budget, along with its size and positive share.
+
+\subsection{Concept diagrams}
+Figure~\ref{fig:diag10} shows the 10 Cleveland concepts. Left column: OR-groups of 2 attributes, right column: groups of 3.
+Arrows connect a concept to the bigger groups that contain it; the numbers are trained weights. Red means more sick patients than
+average, blue means fewer.
+
+\begin{figure}[H]
+\centering
+\input{report_assets/generated/diagram_heart_10.tex}
+\caption{Concept diagram, Cleveland, $N=10$. Each box: OR-group, extent size $|A|$, share of sick patients $p$.}
+\label{fig:diag10}
+\end{figure}
+
+The 10 German Credit concepts all have 3 attributes, so there are no arrows: the network has one hidden layer.
+Figure~\ref{fig:diag30} shows the diagrams for $N=30$; the concepts are listed in Appendix~\ref{app:concepts}.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{\textwidth}\centering
+\resizebox{0.95\textwidth}{!}{\input{report_assets/generated/diagram_heart_30.tex}}
+\caption{Cleveland, $N=30$.}
+\end{subfigure}
+
+\medskip
+\begin{subfigure}{\textwidth}\centering
+\resizebox{0.95\textwidth}{!}{\input{report_assets/generated/diagram_credit_30.tex}}
+\caption{German Credit, $N=30$.}
+\end{subfigure}
+\caption{Concept diagrams for $N=30$ (seed 42). Rows are intent sizes; numbers refer to Appendix~\ref{app:concepts}.}
+\label{fig:diag30}
+\end{figure}
+
+\subsection{Networks}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{network_heart.png}
+\caption{Cleveland network, $N=10$. Blue: positive weight, brown: negative; thicker means larger.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{network_credit.png}
+\caption{German Credit network, $N=10$.}
+\end{figure}
+
+\subsection{What the neurons mean}
+\begin{table}[H]
+\centering
+\caption{Cleveland neurons: extent size $|A|$, share of sick $p$, gate $\gamma$, output weight $o$.}
+\small
+\input{report_assets/generated/neurons_heart_10.tex}
+\end{table}
+
+\begin{itemize}
+\item \textbf{C2} (at least one major vessel coloured on fluoroscopy \emph{or} a reversible thallium defect): 70\% sick, output $+1.62$. These findings can be associated with disease in this cohort.
+\item \textbf{C3} (any thallium defect): 78\% sick, output $+1.05$. Its child \textbf{C10} adds exercise angina (72\% sick, $+1.69$).
+\item \textbf{C7} (normal thallium \emph{or} low ST depression): 29\% sick, output $-1.81$. It supplies the largest negative term for test row 33.
+\item \textbf{C5} (normal thallium \emph{or} typical angina): 21\% sick, output $-2.25$. In this dataset typical angina is
+less often associated with a positive label in the bundled data (7 of 23 patients versus 105 of 144 with asymptomatic chest pain).
+\item \textbf{C6} has the smallest gate ($0.12$): it almost repeats its parent C3 (87 vs.\ 79 patients). The small gate is consistent with redundancy in this example.
+\end{itemize}
+The attribute ``resting\_ecg=rare levels'' (fewer than 5 patients) appears in many intents only because its tiny column happens to
+fit inside the extent. The pooled indicator has no unique clinical interpretation. Read the OR-group through its extent and positive share.
+
+\begin{table}[H]
+\centering
+\caption{German Credit neurons.}
+\small
+\input{report_assets/generated/neurons_credit_10.tex}
+\end{table}
+The credit concepts form two groups. C1--C5 (negative checking balance \emph{or} other bank loans \emph{or} \dots) contain about 46--50\%
+bad applicants and push the prediction to ``bad''. C6--C10 (no checking account, single man, real estate, \dots) contain 81--92\% of all
+applicants. These are model descriptions for $N=10$ at seed 42. The low recall reported earlier is from a separate $N=30$ model. In the $N=15$ ablation, $\alpha=0.75$ reduces the mean extent from 395 to 294 training rows on Credit and raises mean F1.
+
+\textbf{Weights.} Initially every output weight equals $P(\text{sick}\mid A_j)-P(\text{healthy}\mid A_j)$, e.g.\ $0.39$ for C2 and $-0.58$
+for C5. Training keeps the signs and makes them stronger ($+1.62$ and $-2.25$). Concept-to-concept weights stay positive
+(1.0--3.5): a parent's signal raises the child's preactivation through these edges.
+
+\subsection{Explaining one prediction}
+The logit is the sum of one term per concept plus the intercept. \textbf{Cleveland, test patient 33}: truly healthy, predicted sick
+with probability $0.602$.
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+& C1 & C2 & C3 & C4 & C5 & C6 & C7 & C8 & C9 & C10\\
+\midrule
+\tableinput report_assets/generated/trace_report.tex
+\bottomrule
+\end{tabular}
+\end{table}
+Intercept $1.02$ plus the terms gives logit $0.41$. Low ST depression (C7) points to ``healthy'', but the reversible thallium defect
+supplies a direct input of $+0.910$ to C2. C2 sends $+1.118$ to C9 through the trained edge. Both make positive contributions to the final score. If we turn C2 off, the logit drops by $1.22$, almost twice its own term, because
+C9 also goes down. The decision tree classifies this patient correctly; logistic regression makes the same mistake
+(main reasons: male, asymptomatic chest pain, reversible defect).
+
+\textbf{Cleveland, patient 3} (healthy, predicted healthy, $0.20$): the normal-thallium concepts C5 ($-1.63$) and C7 ($-1.32$) dominate.
+\textbf{German Credit, applicant 2} (good, predicted good, $0.13$): the five broad ``safe'' concepts give $-0.36$ to $-0.68$ each,
+the ``risky'' ones only about $+0.1$.
+
+\subsection{Comparison with a tree and logistic regression}
+\begin{itemize}
+\item \textbf{Decision tree}: a short chain of yes/no questions. A compact local explanation. The tree's predictive performance varies by dataset.
+\item \textbf{Logistic regression}: one coefficient per binary attribute (28 or 68 for the median encoding), with zero contribution from absent indicators.
+\item \textbf{Neural FCA}: one term per OR-group of attributes, each with a clear size and share of positives. The gated Cleveland model with 10 concepts has mean F1 0.756, close to logistic regression's 0.761. The downside: some groups contain indicators with limited domain interpretation, and concepts affect their children.
+\end{itemize}
+
+%=====================================================================
+\section{Limitations}
+%=====================================================================
+\begin{itemize}
+\item Only three splits and small test sets (61 patients), so differences of a few F1 points should be interpreted descriptively.
+\item The decision threshold is fixed at $0.5$. A lower threshold could increase recall at the cost of precision.
+\item Pruned networks are not fine-tuned after removal.
+\item German Credit includes a joint sex and marital-status category and a foreign-worker indicator. This study does not assess group-level fairness or suitability for lending decisions.
+\end{itemize}
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+We implemented Neural FCA from scratch and checked it with brute-force concept search and gradient tests.
+On Cleveland its mean F1 approaches the leading baselines, and every prediction has an exact decomposition into concept terms.
+On German Credit, the main FCA configurations trail logistic regression. The precision-leaning $\alpha=0.75$ rule improves mean F1 over the reference in the ablation.
+Moderate gate pruning retained F1 on these Cleveland splits. The same-source comparisons show that the usefulness of gate ranking varies across datasets and deletion budgets.
+
+\section*{Reproducibility}
+\addcontentsline{toc}{section}{Reproducibility}
+\begin{verbatim}
+cd neural_fca
+pip install -r requirements.txt
+python -m src.make_notebook --execute   # experiments
+python -m src.validate                  # checks
+cd report
+python report_assets/make_assets.py
+latexmk -pdf report.tex presentation.tex
+\end{verbatim}
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{enumerate}[label={[\arabic*]}]
+\item S.\,O.~Kuznetsov, N.~Makhazhanov, M.~Ushakov. On Neural Network Architecture Based on Concept Lattices. \emph{ISMIS}, 2017.
+\item B.~Ganter, R.~Wille. \emph{Formal Concept Analysis: Mathematical Foundations}. Springer, 1999.
+\item U.\,M.~Fayyad, K.\,B.~Irani. Multi-interval discretization of continuous-valued attributes. \emph{IJCAI}, 1993.
+\item UCI Heart Disease (processed Cleveland subset): \url{https://archive.ics.uci.edu/dataset/45/heart+disease}.
+\item UCI Statlog German Credit: \url{https://archive.ics.uci.edu/dataset/144/statlog-german-credit-data}.
+\item Course assignment: \url{https://github.com/MariiaZueva/neuralFCA}.
+\end{enumerate}
+
+\appendix
+\section{Additional diagnostics}
+\input{report_assets/generated/diagnostics.tex}
+
+\subsection*{Precision, recall and confusion counts}
+These are means over splits for precision and recall, and pooled test-instance counts for the confusion matrices.
+The splits overlap, so pooled counts are not counts of distinct people. FCA rows use $N=30$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Dataset & Model & Precision & Recall & TN & FP & FN & TP\\
+\midrule
+\tableinput report_assets/generated/confusion_table.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\subsection*{Train and validation loss}
+\begin{center}
+\includegraphics[width=0.93\textwidth]{loss.png}
+\end{center}
+Reference runs at seed 42. The dashed line marks the selected validation checkpoint.
+
+
+\clearpage
+\section{Concepts for $N=30$ (seed 42)}\label{app:concepts}
+$|A|$: extent size, $p$: share of positives, $w_{\text{out}}$: output weight.
+\subsection*{Cleveland}
+{\small\input{report_assets/generated/concepts_heart_30.tex}}
+\clearpage
+\subsection*{German Credit}
+{\small\renewcommand{\arraystretch}{0.90}\input{report_assets/generated/concepts_credit_30.tex}}
+
+\end{document}
